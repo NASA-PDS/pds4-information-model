@@ -1,0 +1,31 @@
+docbook-webhelp-modern
+Copyright 2026 The docbook-webhelp-classic contributors
+
+Derived from docbook-webhelp-classic (same copyright holders and licence).
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or depends on the following third-party software:
+
+DocBook XSL Stylesheets 1.79.2 (bundled, unmodified, src/main/resources/docbook-xsl-1.79.2)
+  Copyright (C) 1999-2007 Norman Walsh; (C) 2003 Jiri Kosek; (C) 2004-2007 Steve Ball;
+  (C) 2005-2014 The DocBook Project; (C) 2011-2012 O'Reilly Media.
+  Licensed under the DocBook XSL licence (MIT-style); see docbook-xsl-1.79.2/COPYING.
+
+DocBook 5.0 RELAX NG schema (bundled, unmodified, src/main/resources/schema/docbook-5.0)
+  Copyright 1992-2008 HaL Computer Systems, Inc., O'Reilly & Associates, Inc.,
+  ArborText, Inc., Fujitsu Software Corporation, Norman Walsh, Sun Microsystems, Inc.,
+  and the Organization for the Advancement of Structured Information Standards (OASIS).
+
+Saxon-HE (Saxonica Limited) - Mozilla Public License 2.0
+XML Resolver (xmlresolver.org) - Apache License 2.0
+Jing (Thai Open Source Software Center Ltd) - BSD 3-Clause
+ISO RELAX (isorelax, via Jing) - MIT License
+picocli (Remko Popma) - Apache License 2.0
+SnakeYAML Engine - Apache License 2.0
+jsoup (Jonathan Hedley) - MIT License
+SLF4J - MIT License
+
+The generated websites contain no third-party code: all CSS, JavaScript and icons are original
+work of this project. This product contains no code, stylesheets, scripts, fonts or images from
+Oxygen XML Editor, Oxygen WebHelp or Syncro Soft SRL.

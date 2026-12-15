@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  docbook-docs-site: generates the browsable Data Dictionary documentation site from the
+  Data Dictionary DocBook file (LDDTool docs option). Licensed under the Apache License,
+  Version 2.0; see LICENSE and NOTICE in this folder.
+
+  Moved from the standalone docbook-webhelp-modern project (commit ce2b511) without renaming its
+  code. See README.md.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>gov.nasa.pds</groupId>
+    <artifactId>model</artifactId>
+    <version>16.4.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>docbook-docs-site</artifactId>
+  <packaging>jar</packaging>
+
+  <name>DocBook Documentation Site Generator</name>
+  <description>
+    Generates a browsable, searchable static documentation site from DocBook 5 XML, such as the
+    PDS4 Data Dictionary DocBook file written by LDDTool. Uses DocBook XSL and Saxon-HE; no Oxygen
+    components.
+  </description>
+
+  <properties>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <!-- maven.compiler.release comes from the parent (25); the code also builds for Java 17. -->
+    <main.class>io.github.jshughes.webhelp.cli.WebHelpClassic</main.class>
+
+    <!-- Runtime dependencies -->
+    <saxon.version>12.10</saxon.version>
+    <picocli.version>4.7.7</picocli.version>
+    <snakeyaml.version>3.2</snakeyaml.version>
+    <jsoup.version>1.24.1</jsoup.version>
+    <jing.version>20241231</jing.version>
+    <slf4j.version>2.0.20</slf4j.version>
+
+    <!-- Test dependencies -->
+    <junit.version>6.1.3</junit.version>
+    <assertj.version>3.27.7</assertj.version>
+    <playwright.version>1.65.0</playwright.version>
+    <vnu.version>26.11.4</vnu.version>
+
+    <!-- Test controls: -DskipITs, -Dbrowser.tests=true, -Dreference.dir=... -->
+    <reference.dir>${project.basedir}/sources/webhelp</reference.dir>
+    <browser.tests>false</browser.tests>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>net.sf.saxon</groupId>
+      <artifactId>Saxon-HE</artifactId>
+      <version>${saxon.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>info.picocli</groupId>
+      <artifactId>picocli</artifactId>
+      <version>${picocli.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.snakeyaml</groupId>
+      <artifactId>snakeyaml-engine</artifactId>
+      <version>${snakeyaml.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jsoup</groupId>
+      <artifactId>jsoup</artifactId>
+      <version>${jsoup.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.relaxng</groupId>
+      <artifactId>jing</artifactId>
+      <version>${jing.version}</version>
+      <exclusions>
+        <!-- Jing pulls in an old Saxon; we use Saxon-HE above -->
+        <exclusion>
+          <groupId>net.sf.saxon</groupId>
+          <artifactId>Saxon-HE</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>xml-apis</groupId>
+          <artifactId>xml-apis</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <!-- Logging binding for running the CLI on its own. Optional, so LDDTool keeps its own
+           binding (slf4j-simple). -->
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-nop</artifactId>
+      <version>${slf4j.version}</version>
+      <scope>runtime</scope>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Test -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.7.0</version>
+        <executions>
+          <execution>
+            <id>enforce</id>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion><version>[17,)</version></requireJavaVersion>
+                <requireMavenVersion><version>[3.9,)</version></requireMavenVersion>
+                <dependencyConvergence/>
+                <bannedDependencies>
+                  <!-- Architectural constraint: no Oxygen components, ever. -->
+                  <excludes>
+                    <exclude>com.oxygenxml</exclude>
+                    <exclude>ro.sync</exclude>
+                    <exclude>com.syncrosoft</exclude>
+                  </excludes>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.16.0</version>
+        <configuration>
+          <compilerArgs>
+            <arg>-Xlint:all,-processing,-serial</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.5.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.6.1</version>
+        <configuration>
+          <excludedGroups>integration,browser</excludedGroups>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- Integration tests run against the packaged jar, so jar: stylesheet URIs are tested. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.6.1</version>
+        <configuration>
+          <groups>integration</groups>
+          <includes><include>**/*IT.java</include></includes>
+          <argLine>-Xmx3g</argLine>
+          <systemPropertyVariables>
+            <reference.dir>${reference.dir}</reference.dir>
+            <project.basedir>${project.basedir}</project.basedir>
+          </systemPropertyVariables>
+        </configuration>
+        <executions>
+          <execution>
+            <goals><goal>integration-test</goal><goal>verify</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>${main.class}</mainClass>
+              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- Static analysis: mvn -pl docbook-docs-site -Pquality verify -->
+    <profile>
+      <id>quality</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-maven-plugin</artifactId>
+            <version>4.10.5.0</version>
+            <configuration>
+              <effort>Max</effort>
+              <threshold>Medium</threshold>
+              <excludeFilterFile>config/spotbugs-exclude.xml</excludeFilterFile>
+              <plugins>
+                <plugin>
+                  <groupId>com.h3xstream.findsecbugs</groupId>
+                  <artifactId>findsecbugs-plugin</artifactId>
+                  <version>1.14.0</version>
+                </plugin>
+              </plugins>
+            </configuration>
+            <executions>
+              <execution><phase>verify</phase><goals><goal>check</goal></goals></execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <!-- Browser (Playwright) tests, opt-in: mvn -pl docbook-docs-site -Pbrowser verify -->
+    <profile>
+      <id>browser</id>
+      <properties><browser.tests>true</browser.tests></properties>
+      <dependencies>
+        <dependency>
+          <groupId>com.microsoft.playwright</groupId>
+          <artifactId>playwright</artifactId>
+          <version>${playwright.version}</version>
+          <scope>test</scope>
+        </dependency>
+        <!-- axe-core accessibility engine (MPL-2.0), test only: only its bundled axe.min.js is
+             used (injected by FunctionalBrowserIT), so every transitive dependency is excluded. -->
+        <dependency>
+          <groupId>com.deque.html.axe-core</groupId>
+          <artifactId>playwright</artifactId>
+          <version>4.10.1</version>
+          <scope>test</scope>
+          <exclusions>
+            <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+          </exclusions>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <version>3.6.1</version>
+            <executions>
+              <execution>
+                <id>add-browser-tests</id>
+                <phase>generate-test-sources</phase>
+                <goals><goal>add-test-source</goal></goals>
+                <configuration>
+                  <sources><source>tests/browser/java</source></sources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <configuration>
+              <groups>integration | browser</groups>
+              <systemPropertyVariables>
+                <browser.tests>true</browser.tests>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <!-- HTML validation with the Nu Html Checker: mvn -pl docbook-docs-site -Phtml-validate verify -->
+    <profile>
+      <id>html-validate</id>
+      <dependencies>
+        <dependency>
+          <groupId>nu.validator</groupId>
+          <artifactId>validator</artifactId>
+          <version>${vnu.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

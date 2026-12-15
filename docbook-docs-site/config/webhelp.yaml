@@ -1,0 +1,59 @@
+# docbook-webhelp-classic configuration
+#
+# Defaults reproduce the supplied PDS4 Data Dictionary WebHelp Classic reference.
+# Relative paths are resolved against the directory containing this file.
+# Every key is optional; CLI options (--input, --output, --param) override these values.
+
+input: ../sources/PDS4_PDS_DD_1Q00_core.xml
+output: ../build/webhelp
+
+# Site title shown in the header. Omit to use the DocBook <info><title>.
+# title: PDS4 Data Dictionary
+
+# Absolute URL of the deployed site, used for canonical links. Optional.
+# baseUrl: https://example.github.io/pds4-dd/
+
+# Extra pages that redirect to the home page so old bookmarks keep working.
+compatibilityAliases:
+  - oxygen-main.html
+
+# XML catalogs for resolving approved local entities/DTDs. Network access is never used.
+catalogs: []
+
+chunking:
+  firstSections: true      # chunk.first.sections  (reference: ch01s01.html exists)
+  sectionDepth: 1          # chunk.section.depth
+  useIdAsFilename: false   # use.id.as.filename    (reference: chNNsMM.html names)
+
+navigation:
+  tocDepth: 0              # 0 = unlimited
+  showTitles: false        # navig.showtitles      (reference: Prev/Next without titles)
+  autolabel: false         # chapter/section numbering (reference: none)
+  breadcrumbs: true
+
+search:
+  enabled: true
+  stemming: true           # English Porter stemmer
+  splitIdentifiers: true   # Array_2D also indexed as "array" and "2d"
+  minWordLength: 1
+  titleBoost: 10
+  # stopWords: [a, an, the]   # omit for the built-in English list
+
+presentation:
+  theme: classic           # classic (matches the reference) | modern
+  # stylesheet: custom/my-webhelp.xsl   # must import the bundled webhelp.xsl
+  customCss: []
+  # logo: images/logo.svg
+  # headerHtml: '<span class="org">Planetary Data System</span>'
+  # footerHtml: '<p>PDS4 Data Dictionary</p>'
+
+validation:
+  schema: true             # DocBook 5 RELAX NG validation
+  schemaErrorsFatal: false
+  failOnWarnings: false
+
+# Directories (relative to the input file) copied into the output, e.g. figures.
+imagePaths: []
+
+# Raw DocBook XSL parameters, applied last.
+docbookParams: {}

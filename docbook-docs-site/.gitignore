@@ -1,0 +1,16 @@
+# Reference output from the Oxygen-built site. It contains proprietary Syncro Soft/Oxygen files:
+# never add it to this repository. The regression test compares against tests/regression/baseline.
+sources/webhelp/
+sources/webhelp_1Q00/
+
+# Large full Data Dictionary sources, kept locally only. The tracked regression source is
+# sources/PDS4_PDS_DD_1Q00_core.xml.
+sources/PDS4_PDS_DD_1Q00.xml
+sources/PDS4_PDS_DD_1R00.xml
+
+# Build and test output
+target/
+build/
+output/
+tests/browser/.playwright/
+test-results/

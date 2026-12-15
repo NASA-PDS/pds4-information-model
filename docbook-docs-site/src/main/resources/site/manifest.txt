@@ -1,0 +1,8 @@
+# Static files copied into every generated site (paths relative to /site/).
+# SiteAssemblerTest fails if a file here is missing or a file under site/ is not listed.
+css/webhelp.css
+css/print.css
+css/theme-modern.css
+js/webhelp.js
+js/theme-init.js
+search/search.js
