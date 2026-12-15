@@ -157,10 +157,17 @@
   })();
 
   // ---------------------------------------------------------------- tokenizer
-  var ZERO_WIDTH = /[​-‍﻿]/g;
+  var ZERO_WIDTH = /[\u200B-\u200D\uFEFF]/g;
   var WORD = /[\p{L}\p{N}_]+/gu;
 
-  function trimUnderscores(w) { return w.replace(/^_+|_+$/g, ''); }
+  /** Mirrors Tokenizer.trimUnderscores: a loop, not a regular expression, so long runs of '_' stay linear. */
+  function trimUnderscores(w) {
+    var s = 0;
+    var e = w.length;
+    while (s < e && w.charAt(s) === '_') { s++; }
+    while (e > s && w.charAt(e - 1) === '_') { e--; }
+    return w.substring(s, e);
+  }
 
   /** Mirrors Tokenizer.java. Returns {raw, term} pairs so highlighting can use surface forms. */
   function tokenize(text, opts, keepStopWords) {

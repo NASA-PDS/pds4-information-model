@@ -70,10 +70,17 @@
 
   // ---------------------------------------------------- legacy URL redirection
   // The previous Data Dictionary site used index.html#ch03s10.html (optionally followed by #anchor).
+  // Only a plain page name in this folder is accepted: no '/', so the target can never be another
+  // site (a protocol-relative '//host/...') or another folder; the resolved URL is checked as well.
   (function legacyRedirect() {
-    var m = /^#([A-Za-z0-9._\-\/]+\.html?)(#.*)?$/.exec(window.location.hash || '');
-    if (m && m[1].indexOf('..') < 0) {
-      window.location.replace(m[1] + (m[2] || ''));
+    var m = /^#([A-Za-z0-9][A-Za-z0-9._-]*\.html?)(#[A-Za-z0-9._:-]*)?$/.exec(window.location.hash || '');
+    if (!m || m[1].indexOf('..') >= 0) { return; }
+    var here = window.location.href.split('#')[0];
+    var folder = here.substring(0, here.lastIndexOf('/') + 1);
+    var target;
+    try { target = new URL(m[1] + (m[2] || ''), here).href; } catch (e) { return; }
+    if (target.indexOf(folder) === 0 && target.substring(folder.length).indexOf('/') < 0) {
+      window.location.replace(target);
     }
   })();
 

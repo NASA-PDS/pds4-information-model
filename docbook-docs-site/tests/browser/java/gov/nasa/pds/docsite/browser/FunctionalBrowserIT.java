@@ -218,6 +218,22 @@ class FunctionalBrowserIT {
     page.waitForURL("**/index.html");
   }
 
+  /** F6b: a legacy URL keeps its anchor, and the redirect never leaves the site's folder. */
+  @ParameterizedTest
+  @MethodSource("browsers")
+  void f6bLegacyRedirectStaysOnSite(String b) throws Exception {
+    open(b, "index.html#ch03s10.html#wh-content");
+    page.waitForURL("**/ch03s10.html#wh-content");
+    List<String> offSite =
+        List.of("#//example.invalid/x.html", "#/x.html", "#https://example.invalid/x.html");
+    for (String hash : offSite) {
+      page.navigate("about:blank"); // a full load each time, not a same-page hash change
+      page.navigate(BrowserSupport.siteUrl() + "index.html" + hash);
+      page.waitForSelector("#wh-toc a");
+      assertThat(page.url()).as(hash).startsWith(BrowserSupport.siteUrl()).contains("index.html");
+    }
+  }
+
   /** F7: the site works from file:// (TOC renders and search loads its index). */
   @ParameterizedTest
   @MethodSource("browsers")

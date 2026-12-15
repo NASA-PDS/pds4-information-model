@@ -108,7 +108,7 @@ public final class TocBaseline {
   }
 
   static String line(int depth, String href, String title) {
-    return depth + "\t" + href + "\t" + title.replace('​', ' ').replaceAll("\\s+", " ").trim();
+    return depth + "\t" + href + "\t" + title.replace('\u200B', ' ').replaceAll("\\s+", " ").trim();
   }
 
   public static void write(List<String> lines, Path out) {
