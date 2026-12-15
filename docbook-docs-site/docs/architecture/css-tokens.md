@@ -4,21 +4,21 @@
 and narrow-screen drawer), 4 (dark mode and colour-scheme button), 5 (print and
 accessibility) and 6 (tests and docs) of [modern-ui-plan.md](modern-ui-plan.md), 2026-11-30.
 
-The site stylesheet `src/main/resources/site/css/webhelp.css` is driven by **design tokens**:
+The site stylesheet `src/main/resources/site/css/site.css` is driven by **design tokens**:
 CSS custom properties named `--wh-*`, declared once in the `:root` block at the top of the file.
-The values there are the **`classic`** theme, which reproduces the WebHelp Classic reference. Every
+The values there are the **`legacy`** theme, which reproduces the look of the Oxygen-built reference site. Every
 rule below that block takes its colours, fonts, type sizes and frame metrics from a token, so
 a theme or a site's `customCss` can change the look by overriding tokens, without touching
 selectors.
 
-`presentation.theme: modern` links `css/theme-modern.css` after `webhelp.css`. Its `:root` block
-overrides classic tokens and declares a few modern-only ones; its rules add what the classic look
-does not have (see [Modern theme](#modern-theme)). The default, `classic`, links nothing extra, so
-classic output is unchanged.
+`presentation.theme: modern` links `css/theme-modern.css` after `site.css`. Its `:root` block
+overrides legacy tokens and declares a few modern-only ones; its rules add what the legacy look
+does not have (see [Modern theme](#modern-theme)). The default, `legacy`, links nothing extra, so
+legacy output is unchanged.
 
 `CssTokensTest` enforces this:
 
-- outside `:root`, `webhelp.css`, `print.css` and `theme-modern.css` contain no literal colours
+- outside `:root`, `site.css`, `print.css` and `theme-modern.css` contain no literal colours
   and no `px`/`pt` font sizes or line heights;
 - every `var(--wh-*)` used is declared, so a typo cannot silently drop a declaration;
 - every declared token is listed in this document;
@@ -32,7 +32,7 @@ classic output is unchanged.
 
 The exit criterion is that the old look is reproduced through tokens alone. It was checked
 directly rather than through `VisualRegressionIT`, which skips itself when the reference output
-`sources/webhelp/` is not present:
+`sources/oxygen-reference/` is not present:
 
 1. Generated the PDS4 1Q00 core site and the synthetic fixture site with the old CSS.
 2. Recorded, in Chromium, every computed style property of every element and `::before` /
@@ -47,7 +47,7 @@ directly rather than through `VisualRegressionIT`, which skips itself when the r
 
 ### Typography
 
-| Token | Classic value | Used by |
+| Token | Legacy value | Used by |
 |---|---|---|
 | `--wh-font` | Arial, Helvetica, "Lucida Grande", Verdana, sans-serif | page |
 | `--wh-font-size` | 10pt | page, side pane, print body |
@@ -65,12 +65,12 @@ directly rather than through `VisualRegressionIT`, which skips itself when the r
 | `--wh-line-height-input` | 16px | search field |
 | `--wh-font-size-footer` | 0.9em | footer, footnotes |
 
-Heading sizes and margins (`h1`–`h5`) are browser defaults in the classic look. The modern
+Heading sizes and margins (`h1`–`h5`) are browser defaults in the legacy look. The modern
 theme's heading scale has its own tokens (`--wh-h1-size` and so on, below).
 
 ### Colour: surfaces and text
 
-| Token | Classic | Used by |
+| Token | Legacy | Used by |
 |---|---|---|
 | `--wh-bg` | #fff | page, side pane, skip link, hovered icon button |
 | `--wh-text` | #000 | page text, product title |
@@ -86,7 +86,7 @@ theme's heading scale has its own tokens (`--wh-h1-size` and so on, below).
 
 ### Colour: navigation
 
-| Token | Classic | Used by |
+| Token | Legacy | Used by |
 |---|---|---|
 | `--wh-tab-text` | #336699 | tabs, breadcrumb links, Prev/Up/Next |
 | `--wh-tab-selected-text` | #333 | selected tab |
@@ -100,7 +100,7 @@ theme's heading scale has its own tokens (`--wh-h1-size` and so on, below).
 
 ### Colour: topic content
 
-| Token | Classic | Used by |
+| Token | Legacy | Used by |
 |---|---|---|
 | `--wh-link` / `--wh-link-visited` / `--wh-link-hover` | #0000ee / #660066 / #cc0000 | topic links (hover also tabs, TOC, Prev/Up/Next) |
 | `--wh-title-bg` | #ececec | `h1.title`, `h2.title` bar |
@@ -116,7 +116,7 @@ theme's heading scale has its own tokens (`--wh-h1-size` and so on, below).
 
 ### Frame metrics
 
-| Token | Classic | Used by |
+| Token | Legacy | Used by |
 |---|---|---|
 | `--wh-sidebar-width` | 25% | side pane initial width (the splitter overrides it inline and remembers it) |
 | `--wh-sidebar-min-width` / `--wh-sidebar-max-width` | 140px / 70% | side pane limits |
@@ -151,8 +151,8 @@ Recorded here so later phases plan for them:
 
 | Item | Where | Note |
 |---|---|---|
-| Breakpoints | `@media` in `webhelp.css` (classic: 700px) and `theme-modern.css` (modern: 900px, 600px) | Custom properties do not work in media queries; see [Breakpoints](#breakpoints). |
-| Spacing literals (paddings, margins, gaps in px/em) | frame and TOC rules | Left as literals: they are whole-pixel metrics tied to the 74 px classic header and the visual tests. The modern frame tokenises the heights it depends on (`--wh-header-height`, `--wh-bar-height`). |
+| Breakpoints | `@media` in `site.css` (legacy: 700px) and `theme-modern.css` (modern: 900px, 600px) | Custom properties do not work in media queries; see [Breakpoints](#breakpoints). |
+| Spacing literals (paddings, margins, gaps in px/em) | frame and TOC rules | Left as literals: they are whole-pixel metrics tied to the 74 px legacy header and the visual tests. The modern frame tokenises the heights it depends on (`--wh-header-height`, `--wh-bar-height`). |
 | `<col width="N">` and `align="left"` | DocBook output: about 5,600 `col` and 36,000 `td` elements in PDS4 | Fixed column widths from `adjustColumnWidths`. Phase 2 table work must override them in CSS (`table-layout`, `width`) rather than in markup. |
 | `table border="1"` | DocBook output: every PDS4 `informaltable` | Styled through `--wh-table-border`. |
 | `style="clear: both"`, `list-style-type: disc`, `margin-left: …in` | DocBook output | Layout only; no colour. |
@@ -161,7 +161,7 @@ Recorded here so later phases plan for them:
 
 ## Selector inventory
 
-`webhelp.css` by section, with the tokens each section uses.
+`site.css` by section, with the tokens each section uses.
 
 | Section | Selectors | Tokens |
 |---|---|---|
@@ -183,7 +183,7 @@ Recorded here so later phases plan for them:
 ## Modern theme
 
 `src/main/resources/site/css/theme-modern.css`, linked only when `presentation.theme: modern`.
-The plan's §5(a) applies: `classic` stays the default and the `VisualRegressionIT` target, which
+The plan's §5(a) applies: `legacy` stays the default and the `VisualRegressionIT` target, which
 skips itself under `-Dbrowser.theme=modern`.
 
 ### Overridden tokens
@@ -227,23 +227,23 @@ skips itself under `-Dbrowser.theme=modern`.
 | `--wh-icon-menu` | inline SVG (three lines) | `#wh-menu` |
 | `--wh-icon-scheme-system` / `--wh-icon-scheme-light` / `--wh-icon-scheme-dark` | inline SVG (half disc, sun, moon) | `#wh-color-scheme`, showing the current choice |
 
-The modern theme also replaces every classic icon (`--wh-icon-toggle-*`, `-page`, `-book-*`,
+The modern theme also replaces every legacy icon (`--wh-icon-toggle-*`, `-page`, `-book-*`,
 `-prev`/`-next`/`-up`, `-expand-all`, `-collapse-all`, `-print`) with the same shapes in its own
 colours: arrows and outlines #59636e / #818b98, Prev/Up/Next #0b5cad. The dark scheme has a third
 set (#9198a1 / #656c76, Prev/Up/Next #4493f8, fills #0d1117).
 
 Frame values the modern theme also overrides: product title 18px / 24px (16px on narrow
 screens), icon buttons 32px with 18px icons, splitter 6px with no visible grip, and
-`--wh-narrow-pane-height: none` (classic's stacked narrow layout is not used). Below 600px,
+`--wh-narrow-pane-height: none` (legacy's stacked narrow layout is not used). Below 600px,
 `--wh-content-padding` becomes `0 16px`, `--wh-search-width` 128px and `--wh-cell-padding`
 6px 8px.
 
 ### Modern page frame
 
 With `presentation.theme: modern` the XSL emits a different frame around the same `main#wh-content`.
-Classic output is byte-identical to before; every ID the JS and the browser tests use is kept.
+Legacy output is byte-identical to before; every ID the JS and the browser tests use is kept.
 
-| Part | Classic | Modern |
+| Part | Legacy | Modern |
 |---|---|---|
 | Header | title bar (logo, title, search, print) + toolbar row (tabs, breadcrumb, Prev/Up/Next) | one 48px row: `#wh-menu`, logo, title (ellipsis when long), search, print |
 | Content / Search tabs (`#wh-tabs`) | header toolbar, left | top of `#wh-sidebar`, sticky while the TOC scrolls |
@@ -252,14 +252,14 @@ Classic output is byte-identical to before; every ID the JS and the browser test
 
 ### Breakpoints
 
-| Width | Classic | Modern |
+| Width | Legacy | Modern |
 |---|---|---|
 | 900px and up | two panes | two panes with the splitter |
 | 700–899px | two panes | side pane becomes a **drawer**: `#wh-menu` shown, splitter hidden |
 | 600–699px | panes stacked (TOC above content, at most 40vh) | drawer |
 | below 600px | panes stacked | drawer; tighter header, toolbar and content padding; table cells put each label on its own line and wrap at word boundaries, and a table that still does not fit scrolls sideways in its wrapper |
 
-The drawer (`webhelp.js`, `wireDrawer`) knows it is in drawer mode when `#wh-menu` is displayed, so
+The drawer (`site.js`, `wireDrawer`) knows it is in drawer mode when `#wh-menu` is displayed, so
 the breakpoint is defined in CSS only. The menu button carries `aria-controls="wh-sidebar"` and
 `aria-expanded`; opening it moves focus to the current topic in the TOC; Escape closes it and
 returns focus to the button; a click on the dimmed page closes it; a search opens it on the
@@ -279,7 +279,7 @@ results; growing past 900px drops the drawer state. While closed the drawer is
   emphasis gets the same label look.
 - **Table wrapper:** above 700 px, `div.informaltable` and `div.table` are not scroll containers
   (`overflow-x: visible`); otherwise the sticky header would stick to the wrapper rather than the
-  page. At 700 px and below they keep classic's `overflow-x: auto`, so a table that still does
+  page. At 700 px and below they keep legacy's `overflow-x: auto`, so a table that still does
   not fit scrolls sideways inside its wrapper instead of widening the page.
 - **Typography:** the heading scale above with no shaded title bar; a 75-character measure for
   running text; a monospace stack for code; 16 px paragraph spacing.
@@ -293,7 +293,7 @@ results; growing past 900px drops the drawer state. While closed the drawer is
 
 ### Colour schemes (dark mode)
 
-The modern theme has a light and a dark scheme; classic has only its reference look.
+The modern theme has a light and a dark scheme; legacy has only its reference look.
 
 | Reader's choice (`#wh-color-scheme`) | `<html data-wh-color-scheme>` | Scheme |
 |---|---|---|
@@ -329,7 +329,7 @@ same scan reports about 30 problems per page. F11 covers the button and the stor
 
 ### Print and accessibility (phase 5)
 
-**Print** (modern only, `@media print` in `theme-modern.css`; classic print is unchanged):
+**Print** (modern only, `@media print` in `theme-modern.css`; legacy print is unchanged):
 external links (`http:` / `https:`) print their address after the text, links within the site do
 not; table rows, admonitions, figures, examples and code blocks avoid page breaks inside;
 titles avoid a break after them; the sticky table header becomes static so `thead` repeats on
@@ -340,9 +340,9 @@ is always light.
 
 | Finding (axe impact) | Fix |
 |---|---|
-| Focusable splitter without a value (critical, `aria-required-attr`) | `aria-valuemin="10" aria-valuemax="70" aria-valuenow="25"` in the markup; `webhelp.js` keeps `aria-valuenow` (side-pane width in % of the window) up to date |
+| Focusable splitter without a value (critical, `aria-required-attr`) | `aria-valuemin="10" aria-valuemax="70" aria-valuenow="25"` in the markup; `site.js` keeps `aria-valuenow` (side-pane width in % of the window) up to date |
 | Scrollable topic pane not reachable by keyboard (serious, `scrollable-region-focusable`) | `main#wh-content` has `tabindex="0"`; a focus ring shows for keyboard focus only (`:focus-visible`) |
-| SVG figure without a text alternative (serious, `object-alt`) | `webhelp.xsl` gives DocBook's `<object type="image/svg+xml">` `role="img"` and the mediaobject's `alt` / `textobject` as `aria-label` |
+| SVG figure without a text alternative (serious, `object-alt`) | `site.xsl` gives DocBook's `<object type="image/svg+xml">` `role="img"` and the mediaobject's `alt` / `textobject` as `aria-label` |
 
 Remaining, moderate only: the splitter lies outside a landmark (`region`).
 
@@ -363,10 +363,10 @@ any serious or critical finding.
 
 `CssTokensTest.modernColoursMeetWcagAa` and `modernDarkColoursMeetWcagAa` check these pairs on
 every build, plus TOC text and links on a hovered row (light 14.06 and 4.62, dark 12.60 and
-4.80). Classic values are shown for comparison only: they are the reference look and are not
+4.80). Legacy values are shown for comparison only: they are the reference look and are not
 changed.
 
-| Foreground / background | Classic | Modern light | Modern dark | Minimum |
+| Foreground / background | Legacy | Modern light | Modern dark | Minimum |
 |---|---|---|---|---|
 | text / bg | 21.00 | 15.80 | 16.02 | 4.5 |
 | text / header-bg | 18.10 | 14.84 | 14.65 | 4.5 |
@@ -397,4 +397,4 @@ changed.
 | focus / header-bg | 5.42 | 4.88 | 5.59 | 3 |
 | input-border / bg | **2.85** | 3.45 | 3.57 | 3 |
 
-The two bold classic values are below the WCAG minimum; they come from the reference look.
+The two bold legacy values are below the WCAG minimum; they come from the reference look.

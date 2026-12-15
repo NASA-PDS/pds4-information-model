@@ -1,9 +1,9 @@
 /*
- * docbook-webhelp-modern — `modern` theme (presentation.theme: modern)
- * Copyright 2026 The docbook-webhelp-classic contributors. Apache License 2.0.
+ * docbook-docs-site — `modern` theme (presentation.theme: modern)
+ * Copyright 2026 The docbook-docs-site contributors. Apache License 2.0.
  *
- * Original stylesheet, loaded after webhelp.css. The :root block overrides classic tokens and
- * declares the few tokens only this theme uses; the rules below it add what the classic look
+ * Original stylesheet, loaded after site.css. The :root block overrides legacy tokens and
+ * declares the few tokens only this theme uses; the rules below it add what the legacy look
  * does not have (heading scale, reading measure, monospace stack, data-table styling).
  * Rules use tokens only (CssTokensTest). Every token is listed in docs/architecture/css-tokens.md.
  *
@@ -113,7 +113,7 @@
   --wh-icon-size: 18px;
   --wh-splitter: 6px;
   --wh-splitter-edge: var(--wh-bg);
-  --wh-narrow-pane-height: none;    /* classic stacks the panes below 700px; modern uses a drawer */
+  --wh-narrow-pane-height: none;    /* legacy stacks the panes below 700px; modern uses a drawer */
   --wh-drawer-width: 320px;
   --wh-motion: 200ms;               /* drawer slide; 0s under prefers-reduced-motion */
   --wh-hover-bg: #eff2f5;           /* hovered TOC rows, icon buttons, splitter */
@@ -437,13 +437,13 @@ div.informaltable, div.table { margin: 16px 0; }
 }
 
 /* ======================================================================================
-   Frame (phase 3). The modern markup differs from classic only in placement: one header row
+   Frame (phase 3). The modern markup differs from legacy only in placement: one header row
    (menu, title, search, print), the Content / Search tabs atop the side pane, and the
    breadcrumb with Prev / Up / Next above the content in #wh-main-column. Below 900px the side
-   pane is an off-canvas drawer opened by #wh-menu (webhelp.js).
+   pane is an off-canvas drawer opened by #wh-menu (site.js).
    ====================================================================================== */
 
-/* Undo classic's stacked narrow layout (webhelp.css, max-width 700px): modern keeps the
+/* Undo legacy's stacked narrow layout (site.css, max-width 700px): modern keeps the
    two-pane frame and uses the drawer instead. */
 body.wh-page { display: flex; overflow: hidden; }
 #wh-layout { display: flex; position: relative; }
@@ -580,7 +580,7 @@ body.wh-page { display: flex; overflow: hidden; }
     visibility: visible;
     transition: transform var(--wh-motion) ease, visibility 0s;
   }
-  /* Dimmed page behind the open drawer; a click on it closes the drawer (webhelp.js). */
+  /* Dimmed page behind the open drawer; a click on it closes the drawer (site.js). */
   #wh-layout::before {
     content: "";
     position: absolute;

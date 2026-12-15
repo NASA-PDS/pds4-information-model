@@ -1,5 +1,8 @@
 # Reference output from the Oxygen-built site. It contains proprietary Syncro Soft/Oxygen files:
 # never add it to this repository. The regression test compares against tests/regression/baseline.
+sources/oxygen-reference/
+sources/oxygen-reference-1Q00/
+# The same folders under their names in the standalone project
 sources/webhelp/
 sources/webhelp_1Q00/
 

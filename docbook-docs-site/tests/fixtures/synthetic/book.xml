@@ -85,7 +85,7 @@
     <important><para>Something important.</para></important>
     <caution><para>A caution.</para></caution>
     <warning><para>A warning about <xref linkend="fig-diagram"/>.</para></warning>
-    <screen>$ webhelp-classic generate</screen>
+    <screen>$ docs-site generate</screen>
   </chapter>
 
   <appendix xml:id="app-extra">

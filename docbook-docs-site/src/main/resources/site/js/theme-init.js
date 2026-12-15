@@ -1,9 +1,9 @@
 /*
- * docbook-webhelp-modern — colour-scheme start-up (modern theme)
- * Copyright 2026 The docbook-webhelp-classic contributors. Apache License 2.0.
+ * docbook-docs-site — colour-scheme start-up (modern theme)
+ * Copyright 2026 The docbook-docs-site contributors. Apache License 2.0.
  *
  * Loaded without defer from <head>, before the stylesheets, so the reader's stored choice
- * (Light or Dark, set with the header button in webhelp.js) applies before the first paint.
+ * (Light or Dark, set with the header button in site.js) applies before the first paint.
  * No stored choice, or no storage (private mode, file:// restrictions): follow the system.
  */
 (function () {

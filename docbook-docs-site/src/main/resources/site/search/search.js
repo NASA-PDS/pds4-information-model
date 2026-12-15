@@ -1,9 +1,9 @@
 /*
- * docbook-webhelp-classic — client-side search
- * Copyright 2026 The docbook-webhelp-classic contributors. Apache License 2.0.
+ * docbook-docs-site — client-side search
+ * Copyright 2026 The docbook-docs-site contributors. Apache License 2.0.
  *
  * Original implementation. The tokenizer and Porter stemmer mirror
- * io.github.jshughes.webhelp.search.Tokenizer / PorterStemmer exactly, so query terms match
+ * gov.nasa.pds.docsite.search.Tokenizer / PorterStemmer exactly, so query terms match
  * index terms. The index (search/index-data.js) is loaded lazily with a <script> element, which
  * works from file:// as well as http(s).
  *
@@ -389,7 +389,7 @@
     });
   }
 
-  window.WebHelpSearch = {
+  window.DocsSiteSearch = {
     run: run,
     /** Exposed for tests. */
     stem: PorterStemmer,

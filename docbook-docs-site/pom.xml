@@ -4,8 +4,7 @@
   Data Dictionary DocBook file (LDDTool docs option). Licensed under the Apache License,
   Version 2.0; see LICENSE and NOTICE in this folder.
 
-  Moved from the standalone docbook-webhelp-modern project (commit ce2b511) without renaming its
-  code. See README.md.
+  Moved from the standalone docbook-webhelp-modern project (commit ce2b511). See README.md.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -31,7 +30,7 @@
   <properties>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- maven.compiler.release comes from the parent (25); the code also builds for Java 17. -->
-    <main.class>io.github.jshughes.webhelp.cli.WebHelpClassic</main.class>
+    <main.class>gov.nasa.pds.docsite.cli.DocsSiteCli</main.class>
 
     <!-- Runtime dependencies -->
     <saxon.version>12.10</saxon.version>
@@ -48,7 +47,7 @@
     <vnu.version>26.11.4</vnu.version>
 
     <!-- Test controls: -DskipITs, -Dbrowser.tests=true, -Dreference.dir=... -->
-    <reference.dir>${project.basedir}/sources/webhelp</reference.dir>
+    <reference.dir>${project.basedir}/sources/oxygen-reference</reference.dir>
     <browser.tests>false</browser.tests>
   </properties>
 

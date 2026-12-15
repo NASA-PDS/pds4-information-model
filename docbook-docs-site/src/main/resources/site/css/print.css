@@ -1,4 +1,4 @@
-/* docbook-webhelp-classic — print styles. Apache License 2.0. Uses the tokens from webhelp.css. */
+/* docbook-docs-site — print styles. Apache License 2.0. Uses the tokens from site.css. */
 #wh-header, #wh-sidebar, #wh-splitter, #wh-product-toolbar, .navheader, .navfooter, .wh-skip {
   display: none !important;
 }
