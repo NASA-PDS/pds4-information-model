@@ -173,6 +173,7 @@ public class DMDocument extends Object {
   static boolean includeAllNamespacesFlag = false; // LDDTool, set by --include-all-namespaces
   static boolean exportSpecFileFlag = false;
   static boolean exportDDFileFlag = false;
+  static boolean exportDocsFlag = false; // LDDTool, set by --docs; implies exportDDFileFlag
   static boolean exportTermMapFileFlag = false;
   static boolean exportOWLRDFTTLFileFlag = false;
   static boolean exportOWLRDFFileFlag = false;
@@ -682,6 +683,7 @@ public class DMDocument extends Object {
 	  includeAllNamespacesFlag = false; // LDDTool, set --include-all-namespaces
 	  exportSpecFileFlag = false;
 	  exportDDFileFlag = false;
+	  exportDocsFlag = false;
 	  exportTermMapFileFlag = false;
 	  exportOWLRDFTTLFileFlag = false;
 	  exportOWLRDFFileFlag = false;
@@ -1138,7 +1140,8 @@ public class DMDocument extends Object {
   }
 
   static Namespace getArgumentParserNamespace(String[] args) throws ArgumentParserException {
-    parser = ArgumentParsers.newFor("LDDTool").build().defaultHelp(true).version(LDDToolVersionId)
+    parser = ArgumentParsers.newFor("LDDTool").fromFilePrefix("@").build().defaultHelp(true)
+        .version(LDDToolVersionId)
         .description("LDDTool process control:");
 
     parser.addArgument("-p", "--pds4").dest("p").type(Boolean.class).nargs(1)
@@ -1154,6 +1157,11 @@ public class DMDocument extends Object {
 
     parser.addArgument("-D", "--datadict").dest("D").type(Boolean.class).nargs(1)
         .action(Arguments.storeTrue()).help("Write the Data Dictionary DocBook file");
+
+    parser.addArgument("--docs").dest("docs").type(Boolean.class).nargs(1)
+        .action(Arguments.storeTrue())
+        .help("Write the Data Dictionary DocBook file and generate the Data Dictionary "
+            + "documentation site from it in export/docs");
 
     parser.addArgument("-J", "--json").dest("J").type(Boolean.class).nargs(1)
         .action(Arguments.storeTrue()).help("Write the data dictionary to a JSON formatted file");
@@ -1316,6 +1324,13 @@ public class DMDocument extends Object {
     Boolean DFlag = ns.getBoolean("D");
     if (DFlag) {
       dmProcessState.setexportDDFileFlag();
+      exportDDFileFlag = true;
+    }
+    Boolean docsFlag = ns.getBoolean("docs");
+    if (docsFlag) {
+      dmProcessState.setexportDocsFlag();
+      exportDocsFlag = true;
+      dmProcessState.setexportDDFileFlag(); // the site is generated from the DocBook file
       exportDDFileFlag = true;
     }
     Boolean JFlag = ns.getBoolean("J");
