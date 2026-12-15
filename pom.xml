@@ -70,6 +70,9 @@ POSSIBILITY OF SUCH DAMAGE.
   </licenses>
 
   <modules>
+    <!-- The documentation site generator, for LDDTool's docs option. Listed first; the build order
+         itself follows the module dependencies. -->
+    <module>docbook-docs-site</module>
     <module>model-dmdocument</module>
     <module>model-ontology</module>
     <module>model-lddtool</module>

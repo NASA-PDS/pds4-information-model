@@ -1,0 +1,676 @@
+/*
+ * docbook-docs-site — `modern` theme (presentation.theme: modern)
+ * Copyright 2026, California Institute of Technology ("Caltech").
+ * U.S. Government sponsorship acknowledged.
+ *
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * * Redistributions of source code must retain the above copyright notice,
+ * this list of conditions and the following disclaimer.
+ * * Redistributions must reproduce the above copyright notice, this list of
+ * conditions and the following disclaimer in the documentation and/or other
+ * materials provided with the distribution.
+ * * Neither the name of Caltech nor its operating division, the Jet Propulsion
+ * Laboratory, nor the names of its contributors may be used to endorse or
+ * promote products derived from this software without specific prior written
+ * permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ *
+ * Original stylesheet, loaded after site.css. The :root block overrides legacy tokens and
+ * declares the few tokens only this theme uses; the rules below it add what the legacy look
+ * does not have (heading scale, reading measure, monospace stack, data-table styling).
+ * Rules use tokens only (CssTokensTest). Every token is listed in docs/architecture/css-tokens.md.
+ *
+ * Whole-pixel font sizes and line heights throughout: fractional metrics shift text
+ * anti-aliasing and make screenshot baselines unstable.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Typography ---- */
+  --wh-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wh-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --wh-font-size: 14px;
+  --wh-font-size-block: 16px;
+  --wh-font-size-cell: 14px;
+  --wh-font-size-small: 13px;
+  --wh-font-size-content: 16px;
+  --wh-line-height-content: 24px;
+  --wh-line-height-cell: 20px;
+  --wh-font-size-product: 20px;
+  --wh-line-height-toc: 20px;
+  --wh-line-height-code: 20px;
+  --wh-line-height-input: 20px;
+  --wh-font-size-footer: 14px;
+  --wh-font-size-code-inline: 14px;
+  --wh-measure: 75ch;               /* maximum line length of running text */
+
+  /* Heading scale (size / line height) */
+  --wh-h1-size: 28px;
+  --wh-h1-line: 36px;
+  --wh-h2-size: 22px;
+  --wh-h2-line: 30px;
+  --wh-h3-size: 18px;
+  --wh-h3-line: 26px;
+  --wh-h4-size: 16px;
+  --wh-h4-line: 24px;
+  --wh-heading-weight: 600;
+
+  /* ---- Colour: surfaces and text ---- */
+  --wh-bg: #ffffff;
+  --wh-text: #1f2328;
+  --wh-muted: #59636e;
+  --wh-header-bg: #f6f8fa;
+  --wh-accent: #ddf4ff;
+  --wh-header-rule-color: #d1d9e0;
+  --wh-border: #d1d9e0;
+  --wh-separator: #59636e;
+  --wh-rule: #d1d9e0;
+  --wh-focus: #0969da;
+  --wh-highlight: #fff1a8;
+
+  /* ---- Colour: navigation ---- */
+  --wh-tab-text: #0b5cad;
+  --wh-tab-selected-text: #0a3069;
+  --wh-toc-text: #1f2328;
+  --wh-selected-bg: #ddf4ff;
+  --wh-splitter-edge: #f6f8fa;
+  --wh-splitter-grip: #818b98;
+  --wh-input-border: #818b98;
+  --wh-result-group-text: #59636e;
+  --wh-result-group-rule: #d1d9e0;
+
+  /* ---- Colour: topic content ---- */
+  --wh-link: #0969da;
+  --wh-link-visited: #8250df;
+  --wh-link-hover: #0550ae;
+  --wh-title-bg: transparent;
+  --wh-title-text: #1f2328;
+  --wh-title-emboss: transparent;
+  --wh-title-shadow: transparent;
+  --wh-heading-rule: #d1d9e0;       /* rule under h1/h2 titles */
+  --wh-table-border: #d1d9e0;
+  --wh-table-head-bg: #f6f8fa;
+  --wh-table-stripe: #f6f8fa;
+  --wh-table-label: #59636e;        /* "Name:", "Type:" ... labels in data-dictionary cells */
+  --wh-code-bg: #f6f8fa;
+  --wh-code-border: #d1d9e0;
+  --wh-note-rule: #0969da;
+  --wh-note-bg: #ddf4ff;
+  --wh-tip-rule: #1a7f37;
+  --wh-tip-bg: #dafbe1;
+  --wh-important-rule: #9a6700;
+  --wh-important-bg: #fff8c5;
+  --wh-warning-rule: #d1242f;
+  --wh-warning-bg: #ffebe9;
+
+  /* ---- Metrics ---- */
+  --wh-header-rule: 1px;
+  --wh-content-padding: 0 32px 0 24px;
+  --wh-cell-padding: 6px 10px;
+  --wh-title-padding: 0 0 8px 0;
+  --wh-toc-icon-position: 2px 5px;
+  --wh-toc-toggle-height: 24px;
+  --wh-radius-large: 6px;
+  --wh-search-width: 200px;
+  --wh-code-padding: 12px 16px;
+  --wh-code-inline-padding: 1px 4px;
+
+  /* ---- Frame (phase 3) ---- */
+  --wh-font-size-product: 18px;
+  --wh-line-height-product: 24px;
+  --wh-font-size-product-narrow: 16px;
+  --wh-header-height: 48px;         /* single header row */
+  --wh-bar-height: 40px;            /* tabs row atop the side pane, toolbar atop the content */
+  --wh-icon-button-size: 32px;
+  --wh-icon-size: 18px;
+  --wh-splitter: 6px;
+  --wh-splitter-edge: var(--wh-bg);
+  --wh-narrow-pane-height: none;    /* legacy stacks the panes below 700px; modern uses a drawer */
+  --wh-drawer-width: 320px;
+  --wh-motion: 200ms;               /* drawer slide; 0s under prefers-reduced-motion */
+  --wh-hover-bg: #eff2f5;           /* hovered TOC rows, icon buttons, splitter */
+  --wh-tab-indicator: #0969da;      /* underline of the selected tab */
+  --wh-scrim: rgba(31, 35, 40, 0.4);   /* page dimmed behind the open drawer */
+  --wh-shadow: rgba(31, 35, 40, 0.15); /* drawer shadow */
+  /* ---- Icons: modern light set (dark set below); original inline SVG ---- */
+  --wh-icon-toggle-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='%2359636e' stroke-width='1.8'/%3E%3C/svg%3E");
+  --wh-icon-toggle-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2359636e' stroke-width='1.8'/%3E%3C/svg%3E");
+  --wh-icon-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2h5l3 3v9H4z' fill='%23ffffff' stroke='%23818b98' /%3E%3Cpath d='M9 2v3h3' fill='none' stroke='%23818b98'/%3E%3C/svg%3E");
+  --wh-icon-book-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='2' width='10' height='12' rx='1' fill='%2359636e'/%3E%3Crect x='5' y='4' width='6' height='2' fill='%23ffffff'/%3E%3C/svg%3E");
+  --wh-icon-book-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.5C3 3 5.5 3 8 4.5 10.5 3 13 3 15 3.5V13c-2-.5-4.5-.5-7 1-2.5-1.5-5-1.5-7-1z' fill='%23ffffff' stroke='%2359636e'/%3E%3Cpath d='M8 4.5V14' stroke='%2359636e'/%3E%3C/svg%3E");
+  --wh-icon-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3L5 8l5 5' fill='none' stroke='%230b5cad' stroke-width='2'/%3E%3C/svg%3E");
+  --wh-icon-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3l5 5-5 5' fill='none' stroke='%230b5cad' stroke-width='2'/%3E%3C/svg%3E");
+  --wh-icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 10l5-5 5 5' fill='none' stroke='%230b5cad' stroke-width='2'/%3E%3C/svg%3E");
+  --wh-icon-expand-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='%23ffffff' stroke='%23818b98'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%2359636e' stroke-width='1.6'/%3E%3C/svg%3E");
+  --wh-icon-collapse-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='%23ffffff' stroke='%23818b98'/%3E%3Cpath d='M4 8h8' stroke='%2359636e' stroke-width='1.6'/%3E%3C/svg%3E");
+  --wh-icon-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='1.5' width='8' height='4' fill='%23ffffff' stroke='%23818b98'/%3E%3Crect x='1.5' y='5.5' width='13' height='6' rx='1' fill='%23eff2f5' stroke='%23818b98'/%3E%3Crect x='4' y='9.5' width='8' height='5' fill='%23ffffff' stroke='%23818b98'/%3E%3C/svg%3E");
+  --wh-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h12M2 8h12M2 12h12' fill='none' stroke='%2359636e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wh-icon-scheme-system: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='none' stroke='%2359636e' stroke-width='1.5'/%3E%3Cpath d='M8 2.5a5.5 5.5 0 0 1 0 11z' fill='%2359636e'/%3E%3C/svg%3E");
+  --wh-icon-scheme-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='none' stroke='%2359636e' stroke-width='1.5'/%3E%3Cpath d='M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3' stroke='%2359636e' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wh-icon-scheme-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z' fill='none' stroke='%2359636e' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ======================================================================================
+   Dark colour scheme (phase 4). Applies when the reader chose Dark with #wh-color-scheme, or
+   when the system prefers dark and the reader did not choose Light. js/theme-init.js sets
+   <html data-wh-color-scheme> before the first paint. Screen only: print stays light. The two
+   blocks below must stay identical (CssTokensTest checks this).
+   ====================================================================================== */
+
+@media screen {
+  :root[data-wh-color-scheme="dark"] {
+    color-scheme: dark;
+    --wh-bg: #0d1117;
+    --wh-text: #e6edf3;
+    --wh-muted: #9198a1;
+    --wh-header-bg: #151b23;
+    --wh-accent: #1f3a5f;
+    --wh-header-rule-color: #3d444d;
+    --wh-border: #3d444d;
+    --wh-separator: #9198a1;
+    --wh-rule: #3d444d;
+    --wh-focus: #4493f8;
+    --wh-highlight: #614c00;
+    --wh-tab-text: #4493f8;
+    --wh-tab-selected-text: #e6edf3;
+    --wh-toc-text: #e6edf3;
+    --wh-selected-bg: #1c2d41;
+    --wh-splitter-grip: #656c76;
+    --wh-input-border: #656c76;
+    --wh-result-group-text: #9198a1;
+    --wh-result-group-rule: #3d444d;
+    --wh-link: #4493f8;
+    --wh-link-visited: #ab7df8;
+    --wh-link-hover: #79b8ff;
+    --wh-title-text: #e6edf3;
+    --wh-heading-rule: #3d444d;
+    --wh-table-border: #3d444d;
+    --wh-table-head-bg: #151b23;
+    --wh-table-stripe: #151b23;
+    --wh-table-label: #9198a1;
+    --wh-code-bg: #151b23;
+    --wh-code-border: #3d444d;
+    --wh-note-rule: #4493f8;
+    --wh-note-bg: #0f1f33;
+    --wh-tip-rule: #3fb950;
+    --wh-tip-bg: #0f2a19;
+    --wh-important-rule: #d29922;
+    --wh-important-bg: #2e2408;
+    --wh-warning-rule: #f85149;
+    --wh-warning-bg: #33151a;
+    --wh-hover-bg: #212830;
+    --wh-tab-indicator: #4493f8;
+    --wh-scrim: rgba(1, 4, 9, 0.6);
+    --wh-shadow: rgba(1, 4, 9, 0.6);
+    --wh-icon-toggle-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='%239198a1' stroke-width='1.8'/%3E%3C/svg%3E");
+    --wh-icon-toggle-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%239198a1' stroke-width='1.8'/%3E%3C/svg%3E");
+    --wh-icon-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2h5l3 3v9H4z' fill='%230d1117' stroke='%23656c76' /%3E%3Cpath d='M9 2v3h3' fill='none' stroke='%23656c76'/%3E%3C/svg%3E");
+    --wh-icon-book-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='2' width='10' height='12' rx='1' fill='%239198a1'/%3E%3Crect x='5' y='4' width='6' height='2' fill='%230d1117'/%3E%3C/svg%3E");
+    --wh-icon-book-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.5C3 3 5.5 3 8 4.5 10.5 3 13 3 15 3.5V13c-2-.5-4.5-.5-7 1-2.5-1.5-5-1.5-7-1z' fill='%230d1117' stroke='%239198a1'/%3E%3Cpath d='M8 4.5V14' stroke='%239198a1'/%3E%3C/svg%3E");
+    --wh-icon-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3L5 8l5 5' fill='none' stroke='%234493f8' stroke-width='2'/%3E%3C/svg%3E");
+    --wh-icon-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3l5 5-5 5' fill='none' stroke='%234493f8' stroke-width='2'/%3E%3C/svg%3E");
+    --wh-icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 10l5-5 5 5' fill='none' stroke='%234493f8' stroke-width='2'/%3E%3C/svg%3E");
+    --wh-icon-expand-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='%230d1117' stroke='%23656c76'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%239198a1' stroke-width='1.6'/%3E%3C/svg%3E");
+    --wh-icon-collapse-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='%230d1117' stroke='%23656c76'/%3E%3Cpath d='M4 8h8' stroke='%239198a1' stroke-width='1.6'/%3E%3C/svg%3E");
+    --wh-icon-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='1.5' width='8' height='4' fill='%230d1117' stroke='%23656c76'/%3E%3Crect x='1.5' y='5.5' width='13' height='6' rx='1' fill='%23212830' stroke='%23656c76'/%3E%3Crect x='4' y='9.5' width='8' height='5' fill='%230d1117' stroke='%23656c76'/%3E%3C/svg%3E");
+    --wh-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h12M2 8h12M2 12h12' fill='none' stroke='%239198a1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    --wh-icon-scheme-system: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='none' stroke='%239198a1' stroke-width='1.5'/%3E%3Cpath d='M8 2.5a5.5 5.5 0 0 1 0 11z' fill='%239198a1'/%3E%3C/svg%3E");
+    --wh-icon-scheme-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='none' stroke='%239198a1' stroke-width='1.5'/%3E%3Cpath d='M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3' stroke='%239198a1' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    --wh-icon-scheme-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z' fill='none' stroke='%239198a1' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-wh-color-scheme="light"]) {
+    color-scheme: dark;
+    --wh-bg: #0d1117;
+    --wh-text: #e6edf3;
+    --wh-muted: #9198a1;
+    --wh-header-bg: #151b23;
+    --wh-accent: #1f3a5f;
+    --wh-header-rule-color: #3d444d;
+    --wh-border: #3d444d;
+    --wh-separator: #9198a1;
+    --wh-rule: #3d444d;
+    --wh-focus: #4493f8;
+    --wh-highlight: #614c00;
+    --wh-tab-text: #4493f8;
+    --wh-tab-selected-text: #e6edf3;
+    --wh-toc-text: #e6edf3;
+    --wh-selected-bg: #1c2d41;
+    --wh-splitter-grip: #656c76;
+    --wh-input-border: #656c76;
+    --wh-result-group-text: #9198a1;
+    --wh-result-group-rule: #3d444d;
+    --wh-link: #4493f8;
+    --wh-link-visited: #ab7df8;
+    --wh-link-hover: #79b8ff;
+    --wh-title-text: #e6edf3;
+    --wh-heading-rule: #3d444d;
+    --wh-table-border: #3d444d;
+    --wh-table-head-bg: #151b23;
+    --wh-table-stripe: #151b23;
+    --wh-table-label: #9198a1;
+    --wh-code-bg: #151b23;
+    --wh-code-border: #3d444d;
+    --wh-note-rule: #4493f8;
+    --wh-note-bg: #0f1f33;
+    --wh-tip-rule: #3fb950;
+    --wh-tip-bg: #0f2a19;
+    --wh-important-rule: #d29922;
+    --wh-important-bg: #2e2408;
+    --wh-warning-rule: #f85149;
+    --wh-warning-bg: #33151a;
+    --wh-hover-bg: #212830;
+    --wh-tab-indicator: #4493f8;
+    --wh-scrim: rgba(1, 4, 9, 0.6);
+    --wh-shadow: rgba(1, 4, 9, 0.6);
+    --wh-icon-toggle-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='%239198a1' stroke-width='1.8'/%3E%3C/svg%3E");
+    --wh-icon-toggle-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%239198a1' stroke-width='1.8'/%3E%3C/svg%3E");
+    --wh-icon-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2h5l3 3v9H4z' fill='%230d1117' stroke='%23656c76' /%3E%3Cpath d='M9 2v3h3' fill='none' stroke='%23656c76'/%3E%3C/svg%3E");
+    --wh-icon-book-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='2' width='10' height='12' rx='1' fill='%239198a1'/%3E%3Crect x='5' y='4' width='6' height='2' fill='%230d1117'/%3E%3C/svg%3E");
+    --wh-icon-book-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.5C3 3 5.5 3 8 4.5 10.5 3 13 3 15 3.5V13c-2-.5-4.5-.5-7 1-2.5-1.5-5-1.5-7-1z' fill='%230d1117' stroke='%239198a1'/%3E%3Cpath d='M8 4.5V14' stroke='%239198a1'/%3E%3C/svg%3E");
+    --wh-icon-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3L5 8l5 5' fill='none' stroke='%234493f8' stroke-width='2'/%3E%3C/svg%3E");
+    --wh-icon-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3l5 5-5 5' fill='none' stroke='%234493f8' stroke-width='2'/%3E%3C/svg%3E");
+    --wh-icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 10l5-5 5 5' fill='none' stroke='%234493f8' stroke-width='2'/%3E%3C/svg%3E");
+    --wh-icon-expand-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='%230d1117' stroke='%23656c76'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%239198a1' stroke-width='1.6'/%3E%3C/svg%3E");
+    --wh-icon-collapse-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='%230d1117' stroke='%23656c76'/%3E%3Cpath d='M4 8h8' stroke='%239198a1' stroke-width='1.6'/%3E%3C/svg%3E");
+    --wh-icon-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='1.5' width='8' height='4' fill='%230d1117' stroke='%23656c76'/%3E%3Crect x='1.5' y='5.5' width='13' height='6' rx='1' fill='%23212830' stroke='%23656c76'/%3E%3Crect x='4' y='9.5' width='8' height='5' fill='%230d1117' stroke='%23656c76'/%3E%3C/svg%3E");
+    --wh-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h12M2 8h12M2 12h12' fill='none' stroke='%239198a1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    --wh-icon-scheme-system: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='none' stroke='%239198a1' stroke-width='1.5'/%3E%3Cpath d='M8 2.5a5.5 5.5 0 0 1 0 11z' fill='%239198a1'/%3E%3C/svg%3E");
+    --wh-icon-scheme-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='none' stroke='%239198a1' stroke-width='1.5'/%3E%3Cpath d='M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3' stroke='%239198a1' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    --wh-icon-scheme-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z' fill='none' stroke='%239198a1' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --wh-content-padding: 0 16px;
+    --wh-search-width: 128px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --wh-motion: 0s; }
+}
+
+/* ---------- Typography ---------- */
+
+#wh-content code, #wh-content pre, #wh-content kbd, #wh-content samp, #wh-content tt {
+  font-family: var(--wh-font-mono);
+}
+#wh-content code, #wh-content kbd, #wh-content samp, #wh-content tt {
+  font-size: var(--wh-font-size-code-inline);
+}
+#wh-content p code, #wh-content li code, #wh-content td code {
+  padding: var(--wh-code-inline-padding);
+  border-radius: var(--wh-radius);
+  background: var(--wh-code-bg);
+}
+#wh-content pre.programlisting, #wh-content pre.screen {
+  padding: var(--wh-code-padding);
+  border-radius: var(--wh-radius-large);
+}
+#wh-content pre code { padding: 0; background: none; font-size: inherit; }
+
+/* Titles: no shaded bar, a clear size scale, a hairline under chapter and section titles */
+#wh-content h1.title, #wh-content h2.title, #wh-content h3.title, #wh-content h4.title,
+#wh-content h5.title {
+  font-weight: var(--wh-heading-weight);
+  text-shadow: none;
+  box-shadow: none;
+}
+#wh-content h1.title {
+  font-size: var(--wh-h1-size);
+  line-height: var(--wh-h1-line);
+  margin: 24px 0 16px 0;
+  border-bottom: 1px solid var(--wh-heading-rule);
+}
+#wh-content h2.title {
+  font-size: var(--wh-h2-size);
+  line-height: var(--wh-h2-line);
+  margin: 24px 0 16px 0;
+  border-bottom: 1px solid var(--wh-heading-rule);
+}
+#wh-content h3.title {
+  font-size: var(--wh-h3-size);
+  line-height: var(--wh-h3-line);
+  margin: 24px 0 8px 0;
+}
+#wh-content h4.title, #wh-content h5.title {
+  font-size: var(--wh-h4-size);
+  line-height: var(--wh-h4-line);
+  margin: 16px 0 8px 0;
+}
+#wh-content h2.subtitle { font-size: var(--wh-h3-size); line-height: var(--wh-h3-line); font-weight: normal; }
+
+/* Running text: a comfortable line length; tables, code and figures keep the full width */
+#wh-content p, #wh-content li, #wh-content dd, #wh-content dt,
+#wh-content div.note, #wh-content div.tip, #wh-content div.important,
+#wh-content div.caution, #wh-content div.warning {
+  max-width: var(--wh-measure);
+}
+#wh-content td p, #wh-content th p, #wh-content td li, #wh-content th li { max-width: none; }
+#wh-content p { margin: 0 0 16px 0; }
+
+/* Links: colour alone in running text (link vs text contrast is above 3:1, WCAG 1.4.1);
+   underline on hover and focus. */
+#wh-content a, #wh-navigation-links a.wh-nav, #wh-navigation-links a.wh-nav:visited {
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+#wh-content a:hover, #wh-content a:focus-visible,
+#wh-navigation-links a.wh-nav:hover, #wh-navigation-links a.wh-nav:focus-visible {
+  text-decoration: underline;
+}
+
+/* Admonitions: rounded right edge, title in the rule colour */
+div.note, div.tip, div.important, div.caution, div.warning {
+  padding: 8px 16px;
+  border-radius: 0 var(--wh-radius-large) var(--wh-radius-large) 0;
+}
+#wh-content div.note > .title, #wh-content div.tip > .title, #wh-content div.important > .title,
+#wh-content div.caution > .title, #wh-content div.warning > .title {
+  font-size: var(--wh-h4-size);
+  line-height: var(--wh-h4-line);
+  font-weight: var(--wh-heading-weight);
+  margin: 0 0 4px 0;
+  border: 0;
+}
+#wh-content div.note p:last-child, #wh-content div.tip p:last-child,
+#wh-content div.important p:last-child, #wh-content div.caution p:last-child,
+#wh-content div.warning p:last-child { margin-bottom: 0; }
+
+/* ---------- Data tables ---------- */
+
+/* Separate borders so the sticky header row keeps its rule while it scrolls. */
+#wh-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#wh-content table[border="1"] {
+  width: 100%;
+  border: 1px solid var(--wh-table-border);
+  border-radius: var(--wh-radius-large);
+}
+#wh-content table[border="1"] td,
+#wh-content table[border="1"] th {
+  border: 0;
+  border-right: 1px solid var(--wh-table-border);
+  border-bottom: 1px solid var(--wh-table-border);
+}
+#wh-content table[border="1"] tr > :last-child { border-right: 0; }
+/* Keep cell backgrounds inside the rounded table border */
+#wh-content table[border="1"] > :is(thead, tbody:first-child, colgroup + tbody) > tr:first-child > :first-child {
+  border-top-left-radius: var(--wh-radius-large);
+}
+#wh-content table[border="1"] > :is(thead, tbody:first-child, colgroup + tbody) > tr:first-child > :last-child {
+  border-top-right-radius: var(--wh-radius-large);
+}
+#wh-content table[border="1"] > :is(tbody, tfoot):last-child > tr:last-child > :first-child {
+  border-bottom-left-radius: var(--wh-radius-large);
+}
+#wh-content table[border="1"] > :is(tbody, tfoot):last-child > tr:last-child > :last-child {
+  border-bottom-right-radius: var(--wh-radius-large);
+}
+#wh-content table[border="1"] tbody tr:last-child > * { border-bottom: 0; }
+
+#wh-content td, #wh-content th {
+  line-height: var(--wh-line-height-cell);
+  vertical-align: top;
+  overflow-wrap: anywhere;          /* long patterns, URIs and identifiers wrap in the cell */
+}
+#wh-content th {
+  text-align: left;
+  font-weight: var(--wh-heading-weight);
+  background: var(--wh-table-head-bg);
+}
+#wh-content table[border="1"] thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#wh-content table[border="1"] tbody tr:nth-child(even) > td { background: var(--wh-table-stripe); }
+
+/* Data-dictionary cells start with an emphasised label ("Name: ", "Type: "): show it as a quiet
+   upright label rather than italics, so the value stands out. */
+#wh-content td > span.emphasis:first-child > em,
+#wh-content th > span.emphasis:first-child > em {
+  font-style: normal;
+  color: var(--wh-table-label);
+}
+#wh-content th > span.emphasis:first-child > em { font-weight: normal; }
+
+/* The table wrapper scrolls sideways only on narrow screens. On wide screens it must not be a
+   scroll container, or the sticky header row would stick to the wrapper instead of the page. */
+div.informaltable, div.table { margin: 16px 0; }
+@media (min-width: 701px) {
+  div.informaltable, div.table { overflow-x: visible; }
+}
+
+/* ======================================================================================
+   Frame (phase 3). The modern markup differs from legacy only in placement: one header row
+   (menu, title, search, print), the Content / Search tabs atop the side pane, and the
+   breadcrumb with Prev / Up / Next above the content in #wh-main-column. Below 900px the side
+   pane is an off-canvas drawer opened by #wh-menu (site.js).
+   ====================================================================================== */
+
+/* Undo legacy's stacked narrow layout (site.css, max-width 700px): modern keeps the
+   two-pane frame and uses the drawer instead. */
+body.wh-page { display: flex; overflow: hidden; }
+#wh-layout { display: flex; position: relative; }
+#wh-content { overflow: auto; }
+#wh-sidebar { border-bottom: 0; }
+
+/* ---------- Header: one row ---------- */
+
+#wh-title-bar {
+  box-sizing: border-box;
+  height: var(--wh-header-height);
+  padding: 0 16px;
+  gap: 12px;
+}
+#wh-logo { max-height: 28px; margin: 0; }
+#wh-product-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-weight: var(--wh-heading-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#wh-tools { margin: 0; padding: 0; gap: 8px; }
+.textToSearch { padding: 5px 10px; }
+
+.wh-icon-button { margin: 0; border-radius: var(--wh-radius-large); }
+.wh-icon-button:hover { border-color: transparent; background-color: var(--wh-hover-bg); }
+#wh-menu { display: none; background-image: var(--wh-icon-menu); }
+
+/* ---------- Side pane: tabs row, TOC ---------- */
+
+#wh-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  box-sizing: border-box;
+  height: var(--wh-bar-height);
+  padding: 0 12px;
+  background: var(--wh-bg);
+  border-bottom: 1px solid var(--wh-border);
+}
+#wh-tabs [role="tab"] {
+  margin: 0 0 -1px 0;
+  padding: 8px 8px 6px 8px;
+  line-height: var(--wh-line-height-toc);
+  color: var(--wh-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+#wh-tabs [role="tab"]:hover { color: var(--wh-text); }
+#wh-tabs [role="tab"][aria-selected="true"] {
+  color: var(--wh-text);
+  background: none;
+  border-bottom-color: var(--wh-tab-indicator);
+}
+
+#wh-toc-panel { padding-top: 4px; }
+#wh-toc-tools { padding: 4px 8px 0 8px; }
+.wh-toc-item a { border-radius: var(--wh-radius); }
+.wh-toc-item a:hover {
+  color: var(--wh-text);
+  text-decoration: none;
+  background-color: var(--wh-hover-bg);
+}
+.wh-toc-item a[aria-current="page"]:hover { background-color: var(--wh-selected-bg); }
+
+/* Splitter: a hairline with a wider grab area */
+#wh-splitter { background: var(--wh-bg); }
+#wh-splitter::after { display: none; }
+#wh-splitter:hover, #wh-splitter:focus-visible, body.wh-resizing #wh-splitter {
+  background: var(--wh-hover-bg);
+}
+
+/* ---------- Content column: toolbar above the topic ---------- */
+
+#wh-main-column {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+#wh-main-column > #wh-content { min-height: 0; }
+#wh-product-toolbar {
+  flex: 0 0 auto;
+  gap: 16px;
+  box-sizing: border-box;
+  height: var(--wh-bar-height);
+  min-height: 0;
+  padding: var(--wh-content-padding);
+  border-bottom: 1px solid var(--wh-border);
+}
+#wh-breadcrumb {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#wh-navigation-links { flex: 0 0 auto; padding-right: 0; }
+#wh-navigation-links a.wh-nav:first-child { margin-left: 0; }
+
+/* ---------- Narrow screens: the side pane becomes a drawer ---------- */
+
+@media (max-width: 899px) {
+  #wh-menu { display: inline-block; }
+  #wh-splitter { display: none; }
+  #wh-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    flex: none;
+    width: var(--wh-drawer-width);
+    min-width: 0;
+    max-width: 85vw;
+    max-height: none;
+    border-right: 1px solid var(--wh-border);
+    box-shadow: 0 8px 24px var(--wh-shadow);
+    transform: translateX(-100%);
+    visibility: hidden;                      /* out of the tab order while closed */
+    transition: transform var(--wh-motion) ease, visibility 0s linear var(--wh-motion);
+  }
+  body.wh-drawer-open #wh-sidebar {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--wh-motion) ease, visibility 0s;
+  }
+  /* Dimmed page behind the open drawer; a click on it closes the drawer (site.js). */
+  #wh-layout::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: var(--wh-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--wh-motion) ease;
+  }
+  body.wh-drawer-open #wh-layout::before { opacity: 1; pointer-events: auto; }
+}
+
+@media (max-width: 599px) {
+  #wh-title-bar { padding: 0 8px; gap: 8px; }
+  #wh-tools { gap: 4px; }
+  #wh-product-toolbar { gap: 8px; }
+  #wh-navigation-links a.wh-nav { margin-left: 8px; }
+}
+
+/* Phones: data-table cells put the label on its own line and wrap at word boundaries; a
+   table that still does not fit scrolls sideways inside its wrapper (div.informaltable). */
+@media (max-width: 599px) {
+  #wh-content td, #wh-content th { overflow-wrap: break-word; }
+  #wh-content td > span.emphasis:first-child,
+  #wh-content th > span.emphasis:first-child { display: block; }
+  :root { --wh-cell-padding: 6px 8px; }
+}
+
+/* ---------- Colour scheme (phase 4) ---------- */
+
+/* Form controls take the page colours rather than the browser's defaults. */
+.textToSearch { color: var(--wh-text); background: var(--wh-bg); }
+
+/* Colour-scheme button: the icon shows the current choice (System, Light, Dark). */
+#wh-color-scheme { background-image: var(--wh-icon-scheme-system); }
+:root[data-wh-color-scheme="light"] #wh-color-scheme { background-image: var(--wh-icon-scheme-light); }
+:root[data-wh-color-scheme="dark"] #wh-color-scheme { background-image: var(--wh-icon-scheme-dark); }
+
+/* Search results and DocBook rules (title page, footnotes) take theme colours, not the
+   browser's defaults. */
+#wh-search-results a, .wh-skip { color: var(--wh-link); text-decoration: none; }
+#wh-search-results a:visited { color: var(--wh-link-visited); }
+#wh-search-results a:hover, #wh-search-results a:focus-visible { text-decoration: underline; }
+#wh-content hr { border: 0; border-top: 1px solid var(--wh-rule); }
+
+/* ---------- Print (phase 5; print.css hides the frame) ---------- */
+
+@media print {
+  /* External links print their address; links within the site do not. */
+  #wh-content a[href^="http:"]::after,
+  #wh-content a[href^="https:"]::after {
+    content: " (" attr(href) ")";
+    font-size: var(--wh-font-size-small);
+    overflow-wrap: anywhere;
+  }
+  #wh-content table[border="1"] thead th { position: static; }  /* thead repeats on each page */
+  #wh-content tr, div.note, div.tip, div.important, div.caution, div.warning,
+  div.figure, div.example, pre.programlisting, pre.screen { break-inside: avoid; }
+  #wh-content h1.title, #wh-content h2.title, #wh-content h3.title, #wh-content h4.title,
+  #wh-content h5.title { break-after: avoid; }
+  #wh-content pre.programlisting, #wh-content pre.screen { white-space: pre-wrap; }
+  #wh-content p, #wh-content li, #wh-content dd { max-width: none; orphans: 3; widows: 3; }
+  div.informaltable, div.table { overflow: visible; }
+}

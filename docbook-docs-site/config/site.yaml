@@ -1,0 +1,89 @@
+# Copyright 2026, California Institute of Technology ("Caltech").
+# U.S. Government sponsorship acknowledged.
+#
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# * Redistributions of source code must retain the above copyright notice,
+# this list of conditions and the following disclaimer.
+# * Redistributions must reproduce the above copyright notice, this list of
+# conditions and the following disclaimer in the documentation and/or other
+# materials provided with the distribution.
+# * Neither the name of Caltech nor its operating division, the Jet Propulsion
+# Laboratory, nor the names of its contributors may be used to endorse or
+# promote products derived from this software without specific prior written
+# permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+# POSSIBILITY OF SUCH DAMAGE.
+#
+# docbook-docs-site configuration
+#
+# Defaults reproduce the previous, Oxygen-built PDS4 Data Dictionary site (the reference).
+# Relative paths are resolved against the directory containing this file.
+# Every key is optional; CLI options (--input, --output, --param) override these values.
+
+input: ../sources/PDS4_PDS_DD_1Q00_core.xml
+output: ../build/site
+
+# Site title shown in the header. Omit to use the DocBook <info><title>.
+# title: PDS4 Data Dictionary
+
+# Absolute URL of the deployed site, used for canonical links. Optional.
+# baseUrl: https://example.github.io/pds4-dd/
+
+# Extra pages that redirect to the home page so old bookmarks keep working.
+compatibilityAliases:
+  - oxygen-main.html
+
+# XML catalogs for resolving approved local entities/DTDs. Network access is never used.
+catalogs: []
+
+chunking:
+  firstSections: true      # chunk.first.sections  (reference: ch01s01.html exists)
+  sectionDepth: 1          # chunk.section.depth
+  useIdAsFilename: false   # use.id.as.filename    (reference: chNNsMM.html names)
+
+navigation:
+  tocDepth: 0              # 0 = unlimited
+  showTitles: false        # navig.showtitles      (reference: Prev/Next without titles)
+  autolabel: false         # chapter/section numbering (reference: none)
+  breadcrumbs: true
+
+search:
+  enabled: true
+  stemming: true           # English Porter stemmer
+  splitIdentifiers: true   # Array_2D also indexed as "array" and "2d"
+  minWordLength: 1
+  titleBoost: 10
+  # stopWords: [a, an, the]   # omit for the built-in English list
+
+presentation:
+  theme: legacy           # legacy (matches the reference) | modern
+  # stylesheet: custom/my-site.xsl   # must import the bundled site.xsl
+  customCss: []
+  # logo: images/logo.svg
+  # headerHtml: '<span class="org">Planetary Data System</span>'
+  # footerHtml: '<p>PDS4 Data Dictionary</p>'
+
+validation:
+  schema: true             # DocBook 5 RELAX NG validation
+  schemaErrorsFatal: false
+  failOnWarnings: false
+
+# Directories (relative to the input file) copied into the output, e.g. figures.
+imagePaths: []
+
+# Raw DocBook XSL parameters, applied last.
+docbookParams: {}

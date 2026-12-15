@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright 2026, California Institute of Technology ("Caltech").
+  U.S. Government sponsorship acknowledged.
+
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+
+  * Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+  * Redistributions must reproduce the above copyright notice, this list of
+  conditions and the following disclaimer in the documentation and/or other
+  materials provided with the distribution.
+  * Neither the name of Caltech nor its operating division, the Jet Propulsion
+  Laboratory, nor the names of its contributors may be used to endorse or
+  promote products derived from this software without specific prior written
+  permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+-->
+<!--
+  SpotBugs / FindSecBugs exclusions. Every entry states why it is safe.
+  Review with: mvn -pl docbook-docs-site -Pquality verify
+-->
+<FindBugsFilter>
+  <!-- Configuration and CLI option holders are intentionally mutable, populated by YAML/picocli. -->
+  <Match>
+    <Package name="gov.nasa.pds.docsite.config"/>
+    <Bug pattern="URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD,PA_PUBLIC_PRIMITIVE_ATTRIBUTE"/>
+  </Match>
+  <Match>
+    <Package name="gov.nasa.pds.docsite.cli"/>
+    <Bug pattern="UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR,NP_UNWRITTEN_FIELD,UWF_UNWRITTEN_FIELD"/>
+  </Match>
+
+  <!-- Shared collaborators (Saxon Processor, Diagnostics sink, config objects) are passed by
+       reference on purpose; collections returned from records are immutable copies (List.copyOf,
+       Map.copyOf); TocEntry children are mutable only while the tree is built. -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!-- Stack traces are printed only when the operator sets -Ddocsite.debug=true on a local CLI. -->
+  <Match>
+    <Class name="gov.nasa.pds.docsite.cli.DocsSiteCli"/>
+    <Bug pattern="INFORMATION_EXPOSURE_THROUGH_AN_ERROR_MESSAGE"/>
+  </Match>
+
+  <!-- Paths come from the operator's own CLI/config; every read and write is canonicalised and
+       confined by SafePaths (see SafePathsTest, SandboxIT, StaticServerTest). -->
+  <Match>
+    <Bug pattern="PATH_TRAVERSAL_IN,PATH_TRAVERSAL_OUT"/>
+  </Match>
+</FindBugsFilter>

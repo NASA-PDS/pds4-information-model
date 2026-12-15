@@ -208,6 +208,12 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <!-- Generates the Data Dictionary documentation site for the docs option; built in this reactor -->
+            <groupId>gov.nasa.pds</groupId>
+            <artifactId>docbook-docs-site</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>net.sourceforge.argparse4j</groupId>
             <artifactId>argparse4j</artifactId>
             <version>0.9.0</version>
