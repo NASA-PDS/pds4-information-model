@@ -219,6 +219,8 @@ A large dictionary needs more memory. The `lddtool` scripts pass `JAVA_OPTS` to 
     $ JAVA_OPTS=-Xmx4g lddtool -lpJ --docs @all-ldds.txt        (Linux, macOS)
     > set JAVA_OPTS=-Xmx4g & lddtool -lpJ --docs @all-ldds.txt  (Windows)
 
+How to read, search and share the site is described in [Reading the Data Dictionary Documentation Site](docs-site.html).
+
 ---
 
 Version Information
