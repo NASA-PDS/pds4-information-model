@@ -365,6 +365,11 @@ public class DMProcessState {
     return;
   }
 
+  public void setexportDocsFlag() {
+    processFlagMap.put("Export Docs Flag", 1145);
+    return;
+  }
+
   public void setexportJSONFileFlag() {
     processFlagMap.put("Export JSON Flag", 1150);
     return;
@@ -402,7 +407,6 @@ public class DMProcessState {
   
   public void setExportTermMapFileFlag() {
 	  processFlagMap.put("ExportTermMapFileFlag", 1220);
-	  return;
   }
 	        
 /*  public void setExportOWLFileFlag() {
@@ -470,6 +474,10 @@ public class DMProcessState {
     writtenFilesMap.put(lSchemaFileDefn.relativeFileSpecReportTXT, 1140);
     // checkCreateDirectory not needed, file is in root directory
     return;
+  }
+
+  public void setRelativeFileSpecDDDocsSite(String lRelativeFileSpecIndex) {
+    writtenFilesMap.put(lRelativeFileSpecIndex, 1155);
   }
 
   public void setRelativeFileSpecDDDocXML(SchemaFileDefn lSchemaFileDefn) {

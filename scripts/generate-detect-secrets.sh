@@ -14,4 +14,7 @@ detect-secrets scan . \
                --exclude-files '\.metadata/*' \
                --exclude-files 'model-lddtool/src/test/.*' \
                --exclude-files 'docs/namespace-registry/.*' \
+               --exclude-files 'docbook-docs-site/src/main/resources/docbook-xsl-1\.79\.2/.*' \
+               --exclude-files 'docbook-docs-site/src/main/resources/schema/.*' \
+               --exclude-files 'docbook-docs-site/tests/regression/baseline/.*' \
                --exclude-files '\.vscode.*' > .secrets.baseline

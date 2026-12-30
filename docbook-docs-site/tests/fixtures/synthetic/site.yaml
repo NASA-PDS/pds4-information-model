@@ -1,0 +1,11 @@
+# Configuration used by SyntheticBookIT.
+input: book.xml
+output: ../../../target/it/synthetic
+title: Synthetic Test Manual
+compatibilityAliases: []
+navigation:
+  autolabel: true
+validation:
+  schemaErrorsFatal: true
+docbookParams:
+  generate.index: 1

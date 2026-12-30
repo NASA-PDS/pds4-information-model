@@ -70,6 +70,7 @@ These flags control what output files are generated:
 | `-J` | `--json` | Generate JSON output file containing the data dictionary in JSON format. This is useful for programmatic access to the dictionary data. |
 | `-a` | `--include-all-namespaces` | Include all configured namespaces in the JSON output. Only valid when used with `-J`. By default, JSON output includes only the processed namespace; this flag includes all known namespaces. |
 | `-D` | `--datadict` | Generate the Data Dictionary DocBook file. This produces documentation in DocBook XML format. |
+| | `--docs` | Generate the Data Dictionary DocBook file (as `-D` does) and then the browsable Data Dictionary documentation site from it, in `export/docs/` (open `export/docs/index.html`). The site has a contents tree, search and page navigation. With `-l`, it covers the Common dictionary and every Ingest_LDD on the command line. |
 | `-1` | `--im-specification` | Generate the Information Model Specification document for the LDD. This produces a detailed specification document. |
 | `-T` | `--termmap` | Generate terminological mapping to alternate names. This maps PDS4 terms to their equivalents in other standards or naming conventions. |
 | `-O` | `--ttl` | Generate OWL/RDF output in TTL (Turtle) format for IM Classification. This is used for semantic web applications and ontology work. |
@@ -119,6 +120,10 @@ LDDTool supports all IM versions back to 1B00
 
 One or more Ingest_LDD XML files to process. The `.xml` extension is assumed if not provided.
 
+Arguments can also be read from a file: `@FILE` is replaced by the lines of `FILE`, one argument per line. This keeps a long list of Ingest_LDD files out of the command line:
+
+    $ lddtool -lpJ --docs @all-ldds.txt
+
 **Multiple file behavior:**
 - When multiple files are specified, the first files are considered reference dictionaries
 - The last file is treated as the primary local data dictionary
@@ -137,6 +142,7 @@ LDDTool generates output files with the following extensions:
 | `.json` | JSON-formatted dump of the model (when `-J` flag is used) |
 | `.txt` | Process report showing what was generated and any warnings/errors |
 | `.pont` | Ontology file for merging (when `-m` flag is used) |
+| `export/docs/` | Data Dictionary documentation site (when `--docs` is used) |
 
 ---
 
@@ -193,6 +199,27 @@ This generates:
 - JSON output (`-J`)
 - DocBook documentation (`-D`)
 - IM Specification document (`-1`)
+
+### Generate the Data Dictionary Documentation Site
+
+Generate the browsable Data Dictionary documentation site for the Common dictionary:
+
+    $ lddtool -p --docs
+
+Generate it for the Common dictionary plus Discipline and Mission dictionaries, listed one per line in a file:
+
+    $ lddtool -lpJ --docs @all-ldds.txt
+
+This writes the DocBook file `export/PDS4_PDS_DD_<version>.xml` and the documentation site in `export/docs/`. Open `export/docs/index.html` in a browser; the site needs no web server.
+
+The site is written only if it builds without errors. An existing `export/docs/` folder is replaced only if an earlier `--docs` run made it. Any problem is reported in the log, and LDDTool still writes all its other files.
+
+A large dictionary needs more memory. The `lddtool` scripts pass `JAVA_OPTS` to Java, for example:
+
+    $ JAVA_OPTS=-Xmx4g lddtool -lpJ --docs @all-ldds.txt        (Linux, macOS)
+    > set JAVA_OPTS=-Xmx4g & lddtool -lpJ --docs @all-ldds.txt  (Windows)
+
+How to read, search and share the site is described in [Reading the Data Dictionary Documentation Site](docs-site.html).
 
 ---
 

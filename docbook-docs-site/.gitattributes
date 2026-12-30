@@ -1,0 +1,15 @@
+# Line endings for the docbook-docs-site module (paths are relative to this folder).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.gif binary
+*.jar binary
+*.zip binary
+
+# Vendored third-party files are stored byte-for-byte: their provenance digests must match
+# upstream, and the regression fixture is compared across platforms.
+src/main/resources/docbook-xsl-1.79.2/** -text
+src/main/resources/schema/** -text
+src/test/resources/porter/** -text
+sources/*.xml -text

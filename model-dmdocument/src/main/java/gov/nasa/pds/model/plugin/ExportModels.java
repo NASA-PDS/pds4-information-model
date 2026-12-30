@@ -94,6 +94,9 @@ public class ExportModels extends Object {
     		WriteDOMDocBook lWriteDOMDocBook = new WriteDOMDocBook();
     		lWriteDOMDocBook.writeDocBook(DMDocument.masterPDSSchemaFileDefn);
     		Utility.registerMessage("0>info " + "writeAllArtifacts - DD DocBook Done");
+    		if (DMDocument.exportDocsFlag) {
+    			new WriteDDDocsSite().write(DMDocument.masterPDSSchemaFileDefn.relativeFileSpecDDDocXML);
+    		}
     }
 
     // write the custom files
@@ -198,6 +201,10 @@ public class ExportModels extends Object {
       WriteDOMDocBook lWriteDOMDocBook = new WriteDOMDocBook();
       lWriteDOMDocBook.writeDocBook(DMDocument.masterPDSSchemaFileDefn);
       Utility.registerMessage("0>info " + "writeLDDArtifacts - DD DocBook Done");
+      // the DocBook file written above is masterPDSSchemaFileDefn's, so the site is built from it
+      if (DMDocument.exportDocsFlag) {
+        new WriteDDDocsSite().write(DMDocument.masterPDSSchemaFileDefn.relativeFileSpecDDDocXML);
+      }
     }
 
     // write the custom files

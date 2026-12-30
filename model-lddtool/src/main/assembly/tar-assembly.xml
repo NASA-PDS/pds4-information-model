@@ -121,6 +121,12 @@
       <lineEnding>unix</lineEnding>
     </file>
     <file>
+      <source>../NOTICE.txt</source>
+      <outputDirectory>/</outputDirectory>
+      <fileMode>644</fileMode>
+      <lineEnding>unix</lineEnding>
+    </file>
+    <file>
       <source>README-PACKAGE.txt</source>
       <outputDirectory>/</outputDirectory>
       <destName>README.txt</destName>

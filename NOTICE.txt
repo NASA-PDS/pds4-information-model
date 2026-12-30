@@ -29,3 +29,34 @@ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
 CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+
+Third-party software
+
+LDDTool's --docs option uses the docbook-docs-site module of this repository
+(docbook-docs-site/NOTICE). The LDDTool package (lib/) includes that module and
+the following third-party software, under their own licenses:
+
+DocBook XSL Stylesheets 1.79.2 (bundled, unmodified, in docbook-docs-site.jar)
+  Copyright (C) 1999-2007 Norman Walsh; (C) 2003 Jiri Kosek; (C) 2004-2007
+  Steve Ball; (C) 2005-2014 The DocBook Project; (C) 2011-2012 O'Reilly Media.
+  DocBook XSL license (MIT-style); see docbook-xsl-1.79.2/COPYING in the jar.
+
+DocBook 5.0 RELAX NG schema (bundled, unmodified, in docbook-docs-site.jar)
+  Copyright 1992-2008 HaL Computer Systems, Inc., O'Reilly & Associates, Inc.,
+  ArborText, Inc., Fujitsu Software Corporation, Norman Walsh, Sun
+  Microsystems, Inc., and the Organization for the Advancement of Structured
+  Information Standards (OASIS).
+
+Saxon-HE (Saxonica Limited) - Mozilla Public License 2.0
+XML Resolver (xmlresolver.org) - Apache License 2.0
+Jing (Thai Open Source Software Center Ltd) - BSD 3-Clause License
+ISO RELAX (isorelax) - MIT License
+picocli (Remko Popma) - Apache License 2.0
+SnakeYAML Engine - Apache License 2.0
+jsoup (Jonathan Hedley) - MIT License
+SLF4J - MIT License
+
+The documentation sites that LDDTool writes contain no third-party code: their
+CSS, JavaScript and icons are original work of the docbook-docs-site module.
