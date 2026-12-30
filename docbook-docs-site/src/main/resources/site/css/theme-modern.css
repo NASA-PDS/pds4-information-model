@@ -52,7 +52,6 @@
   --wh-font-size-content: 16px;
   --wh-line-height-content: 24px;
   --wh-line-height-cell: 20px;
-  --wh-font-size-product: 20px;
   --wh-line-height-toc: 20px;
   --wh-line-height-code: 20px;
   --wh-line-height-input: 20px;
@@ -89,7 +88,6 @@
   --wh-tab-selected-text: #0a3069;
   --wh-toc-text: #1f2328;
   --wh-selected-bg: #ddf4ff;
-  --wh-splitter-edge: #f6f8fa;
   --wh-splitter-grip: #818b98;
   --wh-input-border: #818b98;
   --wh-result-group-text: #59636e;
@@ -312,10 +310,10 @@
 
 /* ---------- Typography ---------- */
 
-#wh-content code, #wh-content pre, #wh-content kbd, #wh-content samp, #wh-content tt {
+#wh-content code, #wh-content pre, #wh-content kbd, #wh-content samp {
   font-family: var(--wh-font-mono);
 }
-#wh-content code, #wh-content kbd, #wh-content samp, #wh-content tt {
+#wh-content code, #wh-content kbd, #wh-content samp {
   font-size: var(--wh-font-size-code-inline);
 }
 #wh-content p code, #wh-content li code, #wh-content td code {
@@ -498,7 +496,8 @@ body.wh-page { display: flex; overflow: hidden; }
   text-overflow: ellipsis;
 }
 #wh-tools { margin: 0; padding: 0; gap: 8px; }
-.textToSearch { padding: 5px 10px; }
+/* The search field takes the page colours rather than the browser's defaults. */
+.textToSearch { padding: 5px 10px; color: var(--wh-text); background: var(--wh-bg); }
 
 .wh-icon-button { margin: 0; border-radius: var(--wh-radius-large); }
 .wh-icon-button:hover { border-color: transparent; background-color: var(--wh-hover-bg); }
@@ -639,9 +638,6 @@ body.wh-page { display: flex; overflow: hidden; }
 }
 
 /* ---------- Colour scheme (phase 4) ---------- */
-
-/* Form controls take the page colours rather than the browser's defaults. */
-.textToSearch { color: var(--wh-text); background: var(--wh-bg); }
 
 /* Colour-scheme button: the icon shows the current choice (System, Light, Dark). */
 #wh-color-scheme { background-image: var(--wh-icon-scheme-system); }

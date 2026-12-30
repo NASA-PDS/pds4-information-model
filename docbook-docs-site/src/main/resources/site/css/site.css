@@ -510,7 +510,7 @@ li.wh-open > .wh-toc-item .wh-toggle { background-image: var(--wh-icon-toggle-op
 #wh-content a:hover { color: var(--wh-link-hover); }
 
 #wh-content div { font-size: var(--wh-font-size-block); }
-#wh-content td, #wh-content th { font-size: var(--wh-font-size-cell); }
+#wh-content td, #wh-content th { font-size: var(--wh-font-size-cell); padding: var(--wh-cell-padding); }
 
 /* Component and section titles: shaded bar (font size and margins: browser defaults) */
 h1.title, h2.title {
@@ -525,7 +525,6 @@ h3.title, h4.title, h5.title { color: var(--wh-title-text); }
 #wh-content table { border-collapse: collapse; }
 #wh-content table[border="1"] td,
 #wh-content table[border="1"] th { border: 1px solid var(--wh-table-border); }
-#wh-content td, #wh-content th { padding: var(--wh-cell-padding); }
 div.informaltable, div.table { margin: 0.5em 0; overflow-x: auto; }
 
 /* Admonitions */

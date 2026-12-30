@@ -201,7 +201,7 @@ skips itself under `-Dbrowser.theme=modern`.
 
 | Token | Value | Used by |
 |---|---|---|
-| `--wh-font-mono` | ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace | `code`, `pre`, `kbd`, `samp`, `tt` |
+| `--wh-font-mono` | ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace | `code`, `pre`, `kbd`, `samp` |
 | `--wh-font-size-code-inline` | 14px | inline code |
 | `--wh-line-height-cell` | 20px | table cells |
 | `--wh-measure` | 75ch | maximum width of paragraphs, list items and admonitions (not inside tables) |
