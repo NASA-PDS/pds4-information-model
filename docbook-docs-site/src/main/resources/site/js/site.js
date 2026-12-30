@@ -45,7 +45,7 @@
 
   var STORE_PREFIX = 'wh:';
   var body = document.body;
-  var currentPage = body.getAttribute('data-wh-page') || '';
+  var currentPage = body.dataset.whPage || '';
 
   // ------------------------------------------------------------------ storage
   function store(kind) {
@@ -56,7 +56,7 @@
       s.removeItem(k);
       return s;
     } catch (e) {
-      return null;
+      return null; // storage is blocked or full: the site works without it
     }
   }
   var session = store('sessionStorage');
@@ -74,12 +74,12 @@
   // site (a protocol-relative '//host/...') or another folder; the resolved URL is checked as well.
   (function legacyRedirect() {
     var m = /^#([A-Za-z0-9][A-Za-z0-9._-]*\.html?)(#[A-Za-z0-9._:-]*)?$/.exec(window.location.hash || '');
-    if (!m || m[1].indexOf('..') >= 0) { return; }
+    if (!m || m[1].includes('..')) { return; }
     var here = window.location.href.split('#')[0];
     var folder = here.substring(0, here.lastIndexOf('/') + 1);
     var target;
     try { target = new URL(m[1] + (m[2] || ''), here).href; } catch (e) { return; }
-    if (target.indexOf(folder) === 0 && target.substring(folder.length).indexOf('/') < 0) {
+    if (target.startsWith(folder) && !target.substring(folder.length).includes('/')) {
       window.location.replace(target);
     }
   })();
@@ -112,8 +112,8 @@
     treeRoot = el('ul', { role: 'tree', 'aria-label': 'Table of contents' });
     var children = data[2] || [];
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < children.length; i++) {
-      frag.appendChild(buildNode(children[i], 1));
+    for (var child of children) {
+      frag.appendChild(buildNode(child, 1));
     }
     treeRoot.appendChild(frag);
     tocHost.appendChild(treeRoot);
@@ -124,7 +124,7 @@
     var li = el('li', { role: 'treeitem', 'aria-level': String(level) });
     var row = el('span', { 'class': 'wh-toc-item' });
     var kids = entry[2];
-    if (kids && kids.length) {
+    if (kids?.length) {
       li.className = 'wh-has-children';
       li.setAttribute('aria-expanded', 'false');
       var btn = el('button', { type: 'button', 'class': 'wh-toggle', tabindex: '-1', 'aria-label': 'Expand ' + entry[1] });
@@ -136,10 +136,10 @@
     var a = el('a', { href: entry[0], tabindex: '-1' }, entry[1]);
     row.appendChild(a);
     li.appendChild(row);
-    if (kids && kids.length) {
+    if (kids?.length) {
       var ul = el('ul', { role: 'group' });
-      for (var i = 0; i < kids.length; i++) {
-        ul.appendChild(buildNode(kids[i], level + 1));
+      for (var kid of kids) {
+        ul.appendChild(buildNode(kid, level + 1));
       }
       li.appendChild(ul);
     }
@@ -149,7 +149,7 @@
   }
 
   function setOpen(li, open) {
-    if (!li || !li.classList.contains('wh-has-children')) { return; }
+    if (!li?.classList.contains('wh-has-children')) { return; }
     li.classList.toggle('wh-open', open);
     li.setAttribute('aria-expanded', open ? 'true' : 'false');
     var btn = li.querySelector(':scope > .wh-toc-item > .wh-toggle');
@@ -160,7 +160,7 @@
   }
 
   function openAncestors(li) {
-    for (var p = li && li.parentElement; p && p !== treeRoot; p = p.parentElement) {
+    for (var p = li?.parentElement; p && p !== treeRoot; p = p.parentElement) {
       if (p.tagName === 'LI') { setOpen(p, true); }
     }
   }
@@ -169,7 +169,7 @@
     if (!treeRoot) { return; }
     var open = [];
     var items = treeRoot.querySelectorAll('li.wh-open > .wh-toc-item > a');
-    for (var i = 0; i < items.length; i++) { open.push(items[i].getAttribute('href')); }
+    for (var item of items) { open.push(item.getAttribute('href')); }
     set(session, 'toc-open', JSON.stringify(open));
   }
 
@@ -196,7 +196,7 @@
     var pane = document.getElementById('wh-sidebar');
     if (!a || !pane) { return; }
     var saved = get(session, 'toc-scroll:' + currentPage);
-    if (saved !== null) { pane.scrollTop = parseInt(saved, 10) || 0; }
+    if (saved !== null) { pane.scrollTop = Number.parseInt(saved, 10) || 0; }
     var r = a.getBoundingClientRect();
     var pr = pane.getBoundingClientRect();
     if (r.top < pr.top || r.bottom > pr.bottom) {
@@ -217,7 +217,7 @@
   // After a collapse the roving entry may be hidden; move it to its nearest visible ancestor.
   function ensureRovingVisible() {
     if (!treeRoot || (rovingLink && rovingLink.offsetParent !== null)) { return; }
-    for (var p = rovingLink && rovingLink.closest('li'); p && p !== treeRoot; p = p.parentElement) {
+    for (var p = rovingLink?.closest('li'); p && p !== treeRoot; p = p.parentElement) {
       if (p.tagName === 'LI') {
         var link = p.querySelector(':scope > .wh-toc-item > a');
         if (link.offsetParent !== null) { setRoving(link); return; }
@@ -230,8 +230,8 @@
   function visibleLinks() {
     var all = treeRoot.querySelectorAll('.wh-toc-item > a');
     var out = [];
-    for (var i = 0; i < all.length; i++) {
-      if (all[i].offsetParent !== null) { out.push(all[i]); }
+    for (var a of all) {
+      if (a.offsetParent !== null) { out.push(a); }
     }
     return out;
   }
@@ -288,8 +288,7 @@
           ev.preventDefault();
           break;
         case 'End':
-          links = visibleLinks();
-          links[links.length - 1].focus();
+          visibleLinks().at(-1).focus();
           ev.preventDefault();
           break;
         default:
@@ -306,14 +305,14 @@
     if (expandAll) {
       expandAll.addEventListener('click', function () {
         var items = treeRoot.querySelectorAll('li.wh-has-children');
-        for (var i = 0; i < items.length; i++) { setOpen(items[i], true); }
+        for (var item of items) { setOpen(item, true); }
         saveOpenState();
       });
     }
     if (collapseAll) {
       collapseAll.addEventListener('click', function () {
         var items = treeRoot.querySelectorAll('li.wh-has-children');
-        for (var i = 0; i < items.length; i++) { setOpen(items[i], false); }
+        for (var item of items) { setOpen(item, false); }
         saveOpenState();
         ensureRovingVisible();
       });
@@ -427,13 +426,14 @@
   // while it is visible the side pane is an off-canvas drawer, so the breakpoint lives in CSS only.
   var drawer = { open: function () {} };
 
+  function isDrawerOpen() { return body.classList.contains('wh-drawer-open'); }
+
   function wireDrawer() {
     var menu = document.getElementById('wh-menu');
     var sidebar = document.getElementById('wh-sidebar');
     var layout = document.getElementById('wh-layout');
     if (!menu || !sidebar || !layout) { return; }
     function isDrawer() { return window.getComputedStyle(menu).display !== 'none'; }
-    function isOpen() { return body.classList.contains('wh-drawer-open'); }
     function setOpen(open, moveFocus) {
       body.classList.toggle('wh-drawer-open', open);
       menu.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -448,23 +448,23 @@
         menu.focus();
       }
     }
-    menu.addEventListener('click', function () { setOpen(!isOpen(), true); });
+    menu.addEventListener('click', function () { setOpen(!isDrawerOpen(), true); });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && isOpen()) {
+      if (ev.key === 'Escape' && isDrawerOpen()) {
         setOpen(false, true);
         ev.preventDefault();
       }
     });
     // A click on the dimmed page beside the drawer closes it.
     layout.addEventListener('click', function (ev) {
-      if (isOpen() && !sidebar.contains(ev.target)) { setOpen(false, false); }
+      if (isDrawerOpen() && !sidebar.contains(ev.target)) { setOpen(false, false); }
     });
     // Leaving the narrow layout (rotation, resizing) drops the drawer state.
     window.addEventListener('resize', function () {
-      if (isOpen() && !isDrawer()) { setOpen(false, false); }
+      if (isDrawerOpen() && !isDrawer()) { setOpen(false, false); }
     });
     drawer.open = function () {
-      if (isDrawer() && !isOpen()) { setOpen(true, false); }
+      if (isDrawer() && !isDrawerOpen()) { setOpen(true, false); }
     };
   }
 
@@ -476,16 +476,16 @@
   var SCHEME_NAMES = { system: 'System', light: 'Light', dark: 'Dark' };
 
   function currentScheme() {
-    var v = document.documentElement.getAttribute('data-wh-color-scheme');
+    var v = document.documentElement.dataset.whColorScheme;
     return v === 'light' || v === 'dark' ? v : 'system';
   }
 
   function applyScheme(scheme) {
     var root = document.documentElement;
     if (scheme === 'light' || scheme === 'dark') {
-      root.setAttribute('data-wh-color-scheme', scheme);
+      root.dataset.whColorScheme = scheme;
     } else {
-      root.removeAttribute('data-wh-color-scheme');
+      delete root.dataset.whColorScheme;
     }
     var btn = document.getElementById('wh-color-scheme');
     if (btn) {
@@ -520,7 +520,7 @@
     if (!main || !words.length) { return; }
     var escaped = words
       .filter(function (w) { return w.length > 1; })
-      .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+      .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`); });
     if (!escaped.length) { return; }
     var re = new RegExp('(' + escaped.join('|') + ')', 'gi');
     var skip = { SCRIPT: 1, STYLE: 1, MARK: 1, INPUT: 1, TEXTAREA: 1, BUTTON: 1 };
@@ -564,7 +564,7 @@
   function highlightFromUrl() {
     var m = /[?&]hl=([^&#]*)/.exec(window.location.search);
     if (!m) { return; }
-    var words = decodeURIComponent(m[1].replace(/\+/g, ' ')).split(/\s+/).filter(Boolean);
+    var words = decodeURIComponent(m[1].replaceAll('+', ' ')).split(/\s+/).filter(Boolean);
     highlightTerms(words.slice(0, 20));
   }
 

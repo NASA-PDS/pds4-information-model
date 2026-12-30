@@ -117,8 +117,8 @@
     };
     function table(rules) {
       if (!rules) { return; }
-      for (var i = 0; i < rules.length; i++) {
-        if (ends(rules[i][0])) { r(rules[i][1]); return; }
+      for (var rule of rules) {
+        if (ends(rule[0])) { r(rule[1]); return; }
       }
     }
     function step2() { if (k !== 0) { table(STEP2[b[k - 1]]); } }
@@ -184,7 +184,7 @@
       var w = trimUnderscores(m[0]);
       if (!w) { continue; }
       add(w);
-      if (opts.splitIdentifiers && w.indexOf('_') > 0) {
+      if (opts.splitIdentifiers && w.includes('_')) {
         w.split(/_+/).forEach(function (part) { if (part) { add(part); } });
       }
     }
@@ -235,7 +235,10 @@
       var word = m[3];
       if (word === 'AND' || word === 'OR' || word === 'NOT') {
         pendingOp = word;
-        if (word === 'AND' && clauses.length) { clauses[clauses.length - 1].op = mustIfShould(clauses[clauses.length - 1].op); }
+        if (word === 'AND' && clauses.length) {
+          var previous = clauses.at(-1);
+          previous.op = mustIfShould(previous.op);
+        }
         continue;
       }
       var op = 'should';
@@ -243,8 +246,8 @@
       var text = m[2];
       var prefix = false;
       if (word !== undefined) {
-        if (word.charAt(0) === '+' || word.charAt(0) === '-') { sign = word.charAt(0); word = word.substring(1); }
-        if (word.length > 1 && word.charAt(word.length - 1) === '*') { prefix = true; word = word.substring(0, word.length - 1); }
+        if (word.startsWith('+') || word.startsWith('-')) { sign = word.charAt(0); word = word.substring(1); }
+        if (word.length > 1 && word.endsWith('*')) { prefix = true; word = word.substring(0, word.length - 1); }
         text = word;
       }
       if (sign === '+' || pendingOp === 'AND') { op = 'must'; }
@@ -279,10 +282,10 @@
       }
     }
     if (prefix) {
-      for (var i = 0; i < data.keys.length; i++) {
-        if (data.keys[i].lastIndexOf(term, 0) === 0) { addList(data.terms[data.keys[i]]); }
+      for (var key of data.keys) {
+        if (key.startsWith(term)) { addList(data.terms[key]); }
       }
-    } else if (Object.prototype.hasOwnProperty.call(data.terms, term)) {
+    } else if (Object.hasOwn(data.terms, term)) {
       addList(data.terms[term]);
     }
     return result;
@@ -366,7 +369,7 @@
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var main = doc.getElementById('wh-content') || doc.body;
         var text = (main ? main.textContent : '').replace(ZERO_WIDTH, '').toLowerCase().replace(/\s+/g, ' ');
-        return result.phrases.every(function (ph) { return text.indexOf(ph) >= 0; }) ? hit : null;
+        return result.phrases.every(function (ph) { return text.includes(ph); }) ? hit : null;
       }).catch(function () { return hit; });
     })).then(function (hits) {
       result.hits = hits.filter(Boolean);
@@ -378,9 +381,9 @@
   function render(result, query, list, status) {
     list.textContent = '';
     var n = result.hits.length;
-    status.textContent = n === 0
-      ? 'No results for “' + query + '”.'
-      : n + (n === 1 ? ' result' : ' results') + ' for “' + query + '”.';
+    var count = 'No results';
+    if (n > 0) { count = n + (n === 1 ? ' result' : ' results'); }
+    status.textContent = count + ' for “' + query + '”.';
     var hl = encodeURIComponent(result.highlight.join(' '));
     var base = scriptBase();
     var lastGroup = -1;
