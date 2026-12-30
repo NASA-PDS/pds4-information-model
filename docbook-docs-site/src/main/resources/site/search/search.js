@@ -222,6 +222,39 @@
   }
 
   // -------------------------------------------------------------- query parser
+  function clauseOp(sign, pendingOp) {
+    if (sign === '-' || pendingOp === 'NOT') { return 'not'; }
+    if (sign === '+' || pendingOp === 'AND') { return 'must'; }
+    return 'should';
+  }
+
+  /** Splits a query word into its sign (+ or -), text and trailing * (prefix search). */
+  function parseWord(word) {
+    var sign = '';
+    if (word.startsWith('+') || word.startsWith('-')) {
+      sign = word.charAt(0);
+      word = word.substring(1);
+    }
+    var prefix = word.length > 1 && word.endsWith('*');
+    return { sign: sign, text: prefix ? word.substring(0, word.length - 1) : word, prefix: prefix };
+  }
+
+  function phraseClause(op, text, toks) {
+    return {
+      op: mustIfShould(op),
+      terms: toks.map(function (t) { return t.term; }),
+      raws: toks.map(function (t) { return t.raw; }),
+      phrase: text.replace(ZERO_WIDTH, '').toLowerCase().replace(/\s+/g, ' ').trim(),
+      prefix: false
+    };
+  }
+
+  function wordClauses(op, prefix, toks) {
+    return toks.map(function (t, i) {
+      return { op: op, terms: [t.term], raws: [t.raw], phrase: null, prefix: prefix && i === toks.length - 1, prefixRaw: t.raw };
+    });
+  }
+
   /**
    * Parses the query into clauses: {op: 'should'|'must'|'not', terms: [...], phrase: str|null,
    * raws: [...], prefix: bool}.
@@ -241,32 +274,15 @@
         }
         continue;
       }
-      var op = 'should';
-      var sign = m[1] || '';
-      var text = m[2];
-      var prefix = false;
-      if (word !== undefined) {
-        if (word.startsWith('+') || word.startsWith('-')) { sign = word.charAt(0); word = word.substring(1); }
-        if (word.length > 1 && word.endsWith('*')) { prefix = true; word = word.substring(0, word.length - 1); }
-        text = word;
-      }
-      if (sign === '+' || pendingOp === 'AND') { op = 'must'; }
-      if (sign === '-' || pendingOp === 'NOT') { op = 'not'; }
+      var isPhrase = word === undefined;
+      var part = isPhrase ? { sign: m[1], text: m[2], prefix: false } : parseWord(word);
+      var op = clauseOp(part.sign, pendingOp);
       pendingOp = null;
-      var toks = tokenize(text, opts, false);
-      if (!toks.length) { continue; }
-      if (m[2] !== undefined) {
-        clauses.push({
-          op: op === 'should' ? 'must' : op,
-          terms: toks.map(function (t) { return t.term; }),
-          raws: toks.map(function (t) { return t.raw; }),
-          phrase: text.replace(ZERO_WIDTH, '').toLowerCase().replace(/\s+/g, ' ').trim(),
-          prefix: false
-        });
+      var toks = tokenize(part.text, opts, false);
+      if (toks.length && isPhrase) {
+        clauses.push(phraseClause(op, part.text, toks));
       } else {
-        toks.forEach(function (t, i) {
-          clauses.push({ op: op, terms: [t.term], raws: [t.raw], phrase: null, prefix: prefix && i === toks.length - 1, prefixRaw: t.raw });
-        });
+        clauses.push(...wordClauses(op, part.prefix, toks));
       }
     }
     return clauses;

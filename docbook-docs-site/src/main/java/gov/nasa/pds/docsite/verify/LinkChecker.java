@@ -30,6 +30,7 @@
 package gov.nasa.pds.docsite.verify;
 
 import gov.nasa.pds.docsite.core.Diagnostics;
+import gov.nasa.pds.docsite.core.SafePaths;
 import gov.nasa.pds.docsite.core.SiteException;
 import java.io.IOException;
 import java.net.URLDecoder;
@@ -41,6 +42,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -58,6 +60,9 @@ public final class LinkChecker {
 
   private static final int MAX_REPORTS = 50;
 
+  /** A link with a URI scheme (http:, mailto:; javascript: is not generated). */
+  private static final Pattern EXTERNAL = Pattern.compile("^[a-zA-Z][a-zA-Z0-9+.-]*:.*");
+
   private static String target(Element e) {
     if (e.hasAttr("href")) {
       return e.attr("href");
@@ -66,84 +71,106 @@ public final class LinkChecker {
   }
 
   public Result check(Path site, Diagnostics diag) {
-    Map<String, Set<String>> idsByPage = new HashMap<>();
-    Map<String, List<String[]>> linksByPage = new HashMap<>();
-    try (Stream<Path> s = Files.walk(site)) {
-      for (Path p : (Iterable<Path>) s.filter(f -> f.toString().endsWith(".html"))::iterator) {
-        String rel = site.relativize(p).toString().replace('\\', '/');
-        Document doc = Jsoup.parse(p.toFile(), "UTF-8");
-        Set<String> ids = new HashSet<>();
-        for (Element e : doc.select("[id]")) {
-          ids.add(e.id());
-        }
-        for (Element e : doc.select("a[name]")) {
-          ids.add(e.attr("name"));
-        }
-        idsByPage.put(rel, ids);
-        linksByPage.put(
-            rel,
-            doc.select("a[href], link[href], script[src], img[src], object[data]").stream()
-                .map(e -> new String[] {target(e), e.tagName()})
-                .toList());
-      }
-    } catch (IOException e) {
-      throw new SiteException("Link check failed: " + e.getMessage(), e);
+    return new Run(site, diag).check();
+  }
+
+  /** One check of one site: the pages read, and the counts so far. */
+  private static final class Run {
+    private final Path site;
+    private final Diagnostics diag;
+    private final Map<String, Set<String>> idsByPage = new HashMap<>();
+    private final Map<String, List<String>> linksByPage = new HashMap<>();
+    private int links;
+    private int broken;
+
+    Run(Path site, Diagnostics diag) {
+      this.site = site;
+      this.diag = diag;
     }
 
-    int links = 0;
-    int broken = 0;
-    for (Map.Entry<String, List<String[]>> page : linksByPage.entrySet()) {
-      String from = page.getKey();
-      Path fromDir = gov.nasa.pds.docsite.core.SafePaths.parent(site.resolve(from));
-      for (String[] link : page.getValue()) {
-        String href = link[0];
-        if (href.isEmpty() || href.startsWith("#") && href.length() == 1) {
-          continue;
+    Result check() {
+      readPages();
+      linksByPage.forEach((from, hrefs) -> hrefs.forEach(href -> checkLink(from, href)));
+      if (broken > MAX_REPORTS) {
+        diag.error("LINK", (broken - MAX_REPORTS) + " further broken link(s) not listed", null);
+      }
+      diag.info(
+          "LINKS", "Checked " + links + " internal links in " + linksByPage.size() + " pages, " + broken + " broken");
+      return new Result(linksByPage.size(), links, broken);
+    }
+
+    private void readPages() {
+      try (Stream<Path> s = Files.walk(site)) {
+        for (Path p : (Iterable<Path>) s.filter(f -> f.toString().endsWith(".html"))::iterator) {
+          readPage(p);
         }
-        if (href.matches("^[a-zA-Z][a-zA-Z0-9+.-]*:.*")) {
-          continue; // external (http:, mailto:, javascript: is not generated)
-        }
-        links++;
-        String file = href;
-        String frag = null;
-        int hash = href.indexOf('#');
-        if (hash >= 0) {
-          file = href.substring(0, hash);
-          frag = URLDecoder.decode(href.substring(hash + 1), StandardCharsets.UTF_8);
-        }
-        int q = file.indexOf('?');
-        if (q >= 0) {
-          file = file.substring(0, q);
-        }
-        String targetRel;
-        if (file.isEmpty()) {
-          targetRel = from;
-        } else {
-          Path target = fromDir.resolve(URLDecoder.decode(file, StandardCharsets.UTF_8)).normalize();
-          if (!target.startsWith(site) || !Files.exists(target)) {
-            if (++broken <= MAX_REPORTS) {
-              diag.error("LINK-404", "Broken link to " + href, from);
-            }
-            continue;
-          }
-          targetRel = site.relativize(target).toString().replace('\\', '/');
-        }
-        if (frag != null && !frag.isEmpty() && targetRel.endsWith(".html")) {
-          Set<String> ids = idsByPage.get(targetRel);
-          if (ids == null || !ids.contains(frag)) {
-            broken++;
-            if (broken <= MAX_REPORTS) {
-              diag.error("LINK-ANCHOR", "Missing anchor #" + frag + " in " + targetRel, from);
-            }
-          }
-        }
+      } catch (IOException e) {
+        throw new SiteException("Link check failed: " + e.getMessage(), e);
       }
     }
-    if (broken > MAX_REPORTS) {
-      diag.error("LINK", (broken - MAX_REPORTS) + " further broken link(s) not listed", null);
+
+    private void readPage(Path p) throws IOException {
+      String rel = relative(p);
+      Document doc = Jsoup.parse(p.toFile(), "UTF-8");
+      Set<String> ids = new HashSet<>();
+      for (Element e : doc.select("[id]")) {
+        ids.add(e.id());
+      }
+      for (Element e : doc.select("a[name]")) {
+        ids.add(e.attr("name"));
+      }
+      idsByPage.put(rel, ids);
+      linksByPage.put(
+          rel,
+          doc.select("a[href], link[href], script[src], img[src], object[data]").stream()
+              .map(LinkChecker::target)
+              .toList());
     }
-    diag.info(
-        "LINKS", "Checked " + links + " internal links in " + linksByPage.size() + " pages, " + broken + " broken");
-    return new Result(linksByPage.size(), links, broken);
+
+    private void checkLink(String from, String href) {
+      if (href.isEmpty() || href.equals("#") || EXTERNAL.matcher(href).matches()) {
+        return;
+      }
+      links++;
+      int hash = href.indexOf('#');
+      String file = hash < 0 ? href : href.substring(0, hash);
+      String frag = hash < 0 ? "" : decode(href.substring(hash + 1));
+      String page = targetPage(from, file);
+      if (page == null) {
+        reportBroken("LINK-404", "Broken link to " + href, from);
+      } else if (!frag.isEmpty() && page.endsWith(".html") && !hasAnchor(page, frag)) {
+        reportBroken("LINK-ANCHOR", "Missing anchor #" + frag + " in " + page, from);
+      }
+    }
+
+    /** The site-relative target of a link without its fragment, or null if it is not in the site. */
+    private String targetPage(String from, String file) {
+      int q = file.indexOf('?');
+      String path = q < 0 ? file : file.substring(0, q);
+      if (path.isEmpty()) {
+        return from;
+      }
+      Path target = SafePaths.parent(site.resolve(from)).resolve(decode(path)).normalize();
+      return target.startsWith(site) && Files.exists(target) ? relative(target) : null;
+    }
+
+    private boolean hasAnchor(String page, String id) {
+      return idsByPage.getOrDefault(page, Set.of()).contains(id);
+    }
+
+    private void reportBroken(String code, String text, String from) {
+      broken++;
+      if (broken <= MAX_REPORTS) {
+        diag.error(code, text, from);
+      }
+    }
+
+    private String relative(Path p) {
+      return site.relativize(p).toString().replace('\\', '/');
+    }
+
+    private static String decode(String s) {
+      return URLDecoder.decode(s, StandardCharsets.UTF_8);
+    }
   }
 }

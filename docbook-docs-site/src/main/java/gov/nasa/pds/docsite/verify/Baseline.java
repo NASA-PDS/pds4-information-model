@@ -194,26 +194,35 @@ public final class Baseline {
         diffs.add(new Difference(f, "unexpected page", ""));
       }
     }
-    for (Map.Entry<String, Page> e : expected.entrySet()) {
-      Page a = actual.get(e.getKey());
-      if (a == null) {
-        continue;
-      }
-      Page x = e.getValue();
-      if (!x.title().equals(a.title())) {
-        diffs.add(new Difference(x.file(), "title", "expected '" + x.title() + "', got '" + a.title() + "'"));
-      }
-      if (!x.text().equals(a.text())) {
-        diffs.add(new Difference(x.file(), "text", ""));
-      }
-      if (!x.hrefs().equals(a.hrefs())) {
-        diffs.add(new Difference(x.file(), "links", x.hrefCount() + " expected, " + a.hrefCount() + " found"));
-      }
-      if (!x.ids().equals(a.ids())) {
-        diffs.add(new Difference(x.file(), "anchors", x.idCount() + " expected, " + a.idCount() + " found"));
-      }
-    }
+    expected.forEach(
+        (file, page) -> {
+          if (actual.containsKey(file)) {
+            comparePage(page, actual.get(file), diffs);
+          }
+        });
     return diffs;
+  }
+
+  private static void comparePage(Page expected, Page actual, List<Difference> diffs) {
+    String file = expected.file();
+    if (!expected.title().equals(actual.title())) {
+      diffs.add(
+          new Difference(
+              file, "title", "expected '" + expected.title() + "', got '" + actual.title() + "'"));
+    }
+    if (!expected.text().equals(actual.text())) {
+      diffs.add(new Difference(file, "text", ""));
+    }
+    if (!expected.hrefs().equals(actual.hrefs())) {
+      diffs.add(new Difference(file, "links", counts(expected.hrefCount(), actual.hrefCount())));
+    }
+    if (!expected.ids().equals(actual.ids())) {
+      diffs.add(new Difference(file, "anchors", counts(expected.idCount(), actual.idCount())));
+    }
+  }
+
+  private static String counts(int expected, int actual) {
+    return expected + " expected, " + actual + " found";
   }
 
   static String sha256(String s) {

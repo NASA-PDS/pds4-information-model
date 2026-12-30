@@ -263,6 +263,15 @@ class FunctionalBrowserIT {
     assertThat(tocItem("ch01.html").getAttribute("aria-expanded")).isEqualTo("false");
     page.keyboard().press("ArrowRight"); // expand
     assertThat(tocItem("ch01.html").getAttribute("aria-expanded")).isEqualTo("true");
+    // Home and End go to the first and last visible entries; the arrows stop there.
+    String links =
+        "[...document.querySelectorAll('#wh-toc .wh-toc-item > a')].filter(e => e.offsetParent !== null)";
+    for (String[] step : new String[][] {{"Home", "0"}, {"ArrowUp", "0"}, {"End", "-1"}, {"ArrowDown", "-1"}}) {
+      page.keyboard().press(step[0]);
+      assertThat(page.evaluate("() => document.activeElement === " + links + ".at(" + step[1] + ")"))
+          .as(step[0])
+          .isEqualTo(true);
+    }
     page.focus("#wh-tab-content");
     page.keyboard().press("ArrowRight");
     assertThat(page.locator("#wh-tab-search").getAttribute("aria-selected")).isEqualTo("true");

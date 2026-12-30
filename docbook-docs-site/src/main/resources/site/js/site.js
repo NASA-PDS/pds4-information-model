@@ -236,6 +236,43 @@
     return out;
   }
 
+  function focusEntry(li) { li.querySelector(':scope > .wh-toc-item > a').focus(); }
+
+  // Up/Down: the visible entry before or after this one, if there is one.
+  function focusNeighbour(a, step) {
+    var links = visibleLinks();
+    var i = links.indexOf(a) + step;
+    if (i >= 0 && i < links.length) { links[i].focus(); }
+  }
+
+  // Right: expand a collapsed entry.
+  function expandEntry(li) {
+    if (li.classList.contains('wh-has-children') && !li.classList.contains('wh-open')) {
+      setOpen(li, true);
+      saveOpenState();
+    }
+  }
+
+  // Left: collapse an open entry, or move from a closed one to its parent.
+  function collapseOrLeave(li) {
+    if (li.classList.contains('wh-open')) {
+      setOpen(li, false);
+      saveOpenState();
+      return;
+    }
+    var parent = li.parentElement.closest('li');
+    if (parent) { focusEntry(parent); }
+  }
+
+  var TREE_KEYS = {
+    ArrowDown: function (a) { focusNeighbour(a, 1); },
+    ArrowUp: function (a) { focusNeighbour(a, -1); },
+    ArrowRight: function (a) { expandEntry(a.closest('li')); },
+    ArrowLeft: function (a) { collapseOrLeave(a.closest('li')); },
+    Home: function () { visibleLinks()[0].focus(); },
+    End: function () { visibleLinks().at(-1).focus(); }
+  };
+
   function wireToc() {
     if (!treeRoot) { return; }
     treeRoot.addEventListener('click', function (ev) {
@@ -254,46 +291,9 @@
     // Keyboard: Up/Down move between visible entries, Right expands, Left collapses/moves to parent.
     treeRoot.addEventListener('keydown', function (ev) {
       var a = ev.target.closest('.wh-toc-item > a');
-      if (!a) { return; }
-      var li = a.closest('li');
-      var links;
-      var i;
-      switch (ev.key) {
-        case 'ArrowDown':
-        case 'ArrowUp':
-          links = visibleLinks();
-          i = links.indexOf(a) + (ev.key === 'ArrowDown' ? 1 : -1);
-          if (i >= 0 && i < links.length) { links[i].focus(); }
-          ev.preventDefault();
-          break;
-        case 'ArrowRight':
-          if (li.classList.contains('wh-has-children') && !li.classList.contains('wh-open')) {
-            setOpen(li, true);
-            saveOpenState();
-          }
-          ev.preventDefault();
-          break;
-        case 'ArrowLeft':
-          if (li.classList.contains('wh-open')) {
-            setOpen(li, false);
-            saveOpenState();
-          } else {
-            var parent = li.parentElement.closest('li');
-            if (parent) { parent.querySelector(':scope > .wh-toc-item > a').focus(); }
-          }
-          ev.preventDefault();
-          break;
-        case 'Home':
-          visibleLinks()[0].focus();
-          ev.preventDefault();
-          break;
-        case 'End':
-          visibleLinks().at(-1).focus();
-          ev.preventDefault();
-          break;
-        default:
-          break;
-      }
+      if (!a || !Object.hasOwn(TREE_KEYS, ev.key)) { return; }
+      TREE_KEYS[ev.key](a);
+      ev.preventDefault();
     });
     var pane = document.getElementById('wh-sidebar');
     window.addEventListener('pagehide', function () {
