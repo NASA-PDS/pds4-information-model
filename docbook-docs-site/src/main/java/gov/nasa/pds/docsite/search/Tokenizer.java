@@ -86,7 +86,7 @@ public final class Tokenizer {
         continue;
       }
       add(w, out);
-      if (splitIdentifiers && w.indexOf('_') > 0) {
+      if (splitIdentifiers && w.contains("_")) {
         for (String part : w.split("_+")) {
           if (!part.isEmpty()) {
             add(part, out);

@@ -70,11 +70,7 @@ public final class PorterStemmer {
   /** True if b[i] is a consonant. 'y' is a consonant at the start or after a vowel. */
   private boolean cons(int i) {
     switch (b[i]) {
-      case 'a':
-      case 'e':
-      case 'i':
-      case 'o':
-      case 'u':
+      case 'a', 'e', 'i', 'o', 'u':
         return false;
       case 'y':
         return i == 0 || !cons(i - 1);

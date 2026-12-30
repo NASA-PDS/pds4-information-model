@@ -1326,7 +1326,7 @@ public class DMDocument extends Object {
       dmProcessState.setexportDDFileFlag();
       exportDDFileFlag = true;
     }
-    Boolean docsFlag = ns.getBoolean("docs");
+    boolean docsFlag = ns.getBoolean("docs");
     if (docsFlag) {
       dmProcessState.setexportDocsFlag();
       exportDocsFlag = true;

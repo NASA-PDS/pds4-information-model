@@ -178,7 +178,7 @@ public final class SearchIndexer {
   private static long kb(Path p) {
     try {
       return Files.size(p) / 1024;
-    } catch (IOException e) {
+    } catch (IOException _) {
       return -1;
     }
   }

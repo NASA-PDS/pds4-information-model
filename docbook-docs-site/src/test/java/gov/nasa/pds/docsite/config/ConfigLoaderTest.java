@@ -61,7 +61,7 @@ class ConfigLoaderTest {
   @Test
   void projectConfigLoads() {
     SiteConfig c = ConfigLoader.load(Path.of("config/site.yaml"));
-    assertThat(c.input.getFileName().toString()).isEqualTo("PDS4_PDS_DD_1Q00_core.xml");
+    assertThat(c.input.getFileName()).hasToString("PDS4_PDS_DD_1Q00_core.xml");
     assertThat(c.validation.schema).isTrue();
   }
 
@@ -76,9 +76,11 @@ class ConfigLoaderTest {
   void readsNestedSectionsAndParams() {
     SiteConfig c =
         yaml(
-            "chunking: {sectionDepth: 2, firstSections: false}\n"
-                + "search: {stemming: false, stopWords: [a, b]}\n"
-                + "docbookParams: {toc.section.depth: 3}\n");
+            """
+            chunking: {sectionDepth: 2, firstSections: false}
+            search: {stemming: false, stopWords: [a, b]}
+            docbookParams: {toc.section.depth: 3}
+            """);
     assertThat(c.chunking.sectionDepth).isEqualTo(2);
     assertThat(c.chunking.firstSections).isFalse();
     assertThat(c.search.stemming).isFalse();

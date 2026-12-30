@@ -62,7 +62,7 @@ public final class LinkChecker {
     if (e.hasAttr("href")) {
       return e.attr("href");
     }
-    return e.hasAttr("src") ? e.attr("src") : e.attr("data");
+    return e.attr(e.hasAttr("src") ? "src" : "data");
   }
 
   public Result check(Path site, Diagnostics diag) {
@@ -131,7 +131,8 @@ public final class LinkChecker {
         if (frag != null && !frag.isEmpty() && targetRel.endsWith(".html")) {
           Set<String> ids = idsByPage.get(targetRel);
           if (ids == null || !ids.contains(frag)) {
-            if (++broken <= MAX_REPORTS) {
+            broken++;
+            if (broken <= MAX_REPORTS) {
               diag.error("LINK-ANCHOR", "Missing anchor #" + frag + " in " + targetRel, from);
             }
           }

@@ -407,7 +407,6 @@ public class DMProcessState {
   
   public void setExportTermMapFileFlag() {
 	  processFlagMap.put("ExportTermMapFileFlag", 1220);
-	  return;
   }
 	        
 /*  public void setExportOWLFileFlag() {
@@ -479,7 +478,6 @@ public class DMProcessState {
 
   public void setRelativeFileSpecDDDocsSite(String lRelativeFileSpecIndex) {
     writtenFilesMap.put(lRelativeFileSpecIndex, 1155);
-    return;
   }
 
   public void setRelativeFileSpecDDDocXML(SchemaFileDefn lSchemaFileDefn) {

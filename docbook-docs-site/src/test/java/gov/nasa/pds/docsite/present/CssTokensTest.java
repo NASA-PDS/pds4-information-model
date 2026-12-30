@@ -55,7 +55,7 @@ class CssTokensTest {
   static final List<String> FILES = List.of("site.css", "print.css", "theme-modern.css");
 
   static final Pattern ROOT_BLOCK = Pattern.compile(":root\\s*\\{(.*?)\\n}", Pattern.DOTALL);
-  static final Pattern TOKEN_DECL = Pattern.compile("(--wh-[a-z0-9-]+)\\s*:\\s*([^;]+);");
+  static final Pattern TOKEN_DECL = Pattern.compile("(--wh-[a-z0-9-]++)\\s*+:([^;]++);");
   static final Pattern TOKEN_USE = Pattern.compile("var\\((--wh-[a-z0-9-]+)\\)");
   static final Pattern COLOUR =
       Pattern.compile(
@@ -65,10 +65,10 @@ class CssTokensTest {
   static final Pattern COMMENT = Pattern.compile("/\\*.*?\\*/", Pattern.DOTALL);
   static final Pattern TOKEN_LINE = Pattern.compile("^\\s*--wh-[a-z0-9-]+\\s*:");
   static final Pattern DARK_CHOSEN =
-      Pattern.compile(":root\\[data-wh-color-scheme=\"dark\"\\]\\s*\\{(.*?)\\n\\s*}", Pattern.DOTALL);
+      Pattern.compile(":root\\[data-wh-color-scheme=\"dark\"\\]\\s*\\{(.*?)\\n {2}}", Pattern.DOTALL);
   static final Pattern DARK_SYSTEM =
       Pattern.compile(
-          "prefers-color-scheme: dark\\)\\s*\\{\\s*:root:not\\(\\[data-wh-color-scheme=\"light\"\\]\\)\\s*\\{(.*?)\\n\\s*}",
+          "prefers-color-scheme: dark\\)\\s*\\{\\s*:root:not\\(\\[data-wh-color-scheme=\"light\"\\]\\)\\s*\\{(.*?)\\n {2}}",
           Pattern.DOTALL);
 
   static String css(String name) throws Exception {

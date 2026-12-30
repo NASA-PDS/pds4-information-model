@@ -49,6 +49,8 @@ public final class SchemaValidator {
   /** Classpath location of the bundled schema. */
   public static final String SCHEMA = "/schema/docbook-5.0/docbook.rng";
 
+  private static final String MESSAGE_CODE = "SCHEMA";
+
   private static final int MAX_REPORTS = 50;
 
   private final SecureXml secureXml;
@@ -92,9 +94,9 @@ public final class SchemaValidator {
             }
             String loc = SafePaths.fileName(file) + ":" + e.getLineNumber() + ":" + e.getColumnNumber();
             if (isError && fatal) {
-              diag.error("SCHEMA", e.getMessage(), loc);
+              diag.error(MESSAGE_CODE, e.getMessage(), loc);
             } else {
-              diag.warn("SCHEMA", e.getMessage(), loc);
+              diag.warn(MESSAGE_CODE, e.getMessage(), loc);
             }
           }
         };
@@ -110,7 +112,7 @@ public final class SchemaValidator {
       if (count[0] > MAX_REPORTS) {
         diag.add(
             fatal ? Diagnostics.Severity.ERROR : Diagnostics.Severity.WARNING,
-            "SCHEMA",
+            MESSAGE_CODE,
             (count[0] - MAX_REPORTS) + " further schema message(s) not listed",
             null);
       }

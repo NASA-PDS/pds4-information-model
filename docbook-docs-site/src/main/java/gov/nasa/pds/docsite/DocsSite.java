@@ -87,6 +87,9 @@ public final class DocsSite {
   /** Outcome of a successful run. */
   public record Result(Path output, int pages, long millis, long warnings) {}
 
+  /** Message code of an error that stops the run. */
+  private static final String FATAL = "FATAL";
+
   private final Path input;
   private final Path output;
   private final String title;
@@ -141,15 +144,15 @@ public final class DocsSite {
       return new Result(out, r.pages(), r.millis(), diag.count(Diagnostics.Severity.WARNING));
     } catch (DocsSiteException e) {
       if (!diag.hasErrors()) {
-        diag.error("FATAL", e.getMessage(), null);
+        diag.error(FATAL, e.getMessage(), null);
       }
       throw e;
     } catch (SiteException e) {
-      diag.error("FATAL", e.getMessage(), null);
+      diag.error(FATAL, e.getMessage(), null);
       throw new DocsSiteException(e.getMessage(), e);
     } catch (IOException e) {
       String text = "Cannot write the site to " + out + ": " + e.getMessage();
-      diag.error("FATAL", text, null);
+      diag.error(FATAL, text, null);
       throw new DocsSiteException(text, e);
     } finally {
       report(diag);
@@ -188,7 +191,7 @@ public final class DocsSite {
     }
     try {
       Files.move(work, out, StandardCopyOption.ATOMIC_MOVE);
-    } catch (AtomicMoveNotSupportedException e) {
+    } catch (AtomicMoveNotSupportedException _) {
       Files.move(work, out);
     }
   }
@@ -206,7 +209,7 @@ public final class DocsSite {
   private static void deleteQuietly(Path dir) {
     try {
       deleteTree(dir);
-    } catch (IOException e) {
+    } catch (IOException _) {
       // Best effort: a leftover temporary folder is harmless and starts with a dot.
     }
   }

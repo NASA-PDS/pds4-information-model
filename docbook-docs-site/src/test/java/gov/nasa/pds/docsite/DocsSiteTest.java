@@ -44,18 +44,21 @@ class DocsSiteTest {
 
   @Test
   void inputAndOutputAreRequired() {
-    assertThatThrownBy(() -> DocsSite.builder().output(dir).build())
+    DocsSite.Builder noInput = DocsSite.builder().output(dir);
+    assertThatThrownBy(noInput::build)
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("input");
-    assertThatThrownBy(() -> DocsSite.builder().input(dir.resolve("a.xml")).build())
+    DocsSite.Builder noOutput = DocsSite.builder().input(dir.resolve("a.xml"));
+    assertThatThrownBy(noOutput::build)
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("output");
   }
 
   @Test
   void unknownThemeIsRejected() {
-    assertThatThrownBy(
-            () -> DocsSite.builder().input(dir.resolve("a.xml")).output(dir).theme("dark").build())
+    DocsSite.Builder unknownTheme =
+        DocsSite.builder().input(dir.resolve("a.xml")).output(dir).theme("dark");
+    assertThatThrownBy(unknownTheme::build)
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("legacy");
   }

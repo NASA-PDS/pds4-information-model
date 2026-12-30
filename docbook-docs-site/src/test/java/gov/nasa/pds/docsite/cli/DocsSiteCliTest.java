@@ -57,8 +57,8 @@ class DocsSiteCliTest {
 
   @Test
   void allRequiredCommandsExist() {
-    assertThat(DocsSiteCli.commandLine().getSubcommands().keySet())
-        .contains("validate", "generate", "preview", "clean", "version", "help");
+    assertThat(DocsSiteCli.commandLine().getSubcommands())
+        .containsKeys("validate", "generate", "preview", "clean", "version", "help");
   }
 
   @Test

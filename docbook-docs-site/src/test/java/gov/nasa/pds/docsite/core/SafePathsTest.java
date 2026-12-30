@@ -48,7 +48,8 @@ class SafePathsTest {
   void rejectsTraversalAndAbsolutePaths() {
     assertThatThrownBy(() -> SafePaths.resolveWithin(root, "../escape.txt"))
         .isInstanceOf(SiteException.class);
-    assertThatThrownBy(() -> SafePaths.resolveWithin(root, root.getRoot().resolve("etc").toString()))
+    String absolute = root.getRoot().resolve("etc").toString();
+    assertThatThrownBy(() -> SafePaths.resolveWithin(root, absolute))
         .isInstanceOf(SiteException.class);
   }
 

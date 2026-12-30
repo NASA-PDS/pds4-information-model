@@ -50,6 +50,8 @@ import org.snakeyaml.engine.v2.api.LoadSettings;
  */
 public final class ConfigLoader {
 
+  private static final String DOCBOOK_PARAMS = "docbookParams";
+
   private ConfigLoader() {}
 
   /** Returns a configuration with all defaults. */
@@ -103,7 +105,7 @@ public final class ConfigLoader {
         "presentation",
         "validation",
         "imagePaths",
-        "docbookParams");
+        DOCBOOK_PARAMS);
     cfg.input = root.path("input", cfg.input);
     cfg.output = root.path("output", cfg.output);
     cfg.title = root.string("title", cfg.title);
@@ -154,7 +156,7 @@ public final class ConfigLoader {
     cfg.validation.schemaErrorsFatal = v.bool("schemaErrorsFatal", cfg.validation.schemaErrorsFatal);
     cfg.validation.failOnWarnings = v.bool("failOnWarnings", cfg.validation.failOnWarnings);
 
-    Map<String, Object> params = asMap(root.raw("docbookParams"), "docbookParams");
+    Map<String, Object> params = asMap(root.raw(DOCBOOK_PARAMS), DOCBOOK_PARAMS);
     for (Map.Entry<String, Object> e : params.entrySet()) {
       if (!e.getKey().matches("[A-Za-z][A-Za-z0-9._-]*")) {
         throw new SiteException("Invalid DocBook parameter name: " + e.getKey());

@@ -63,7 +63,7 @@ class HtmlValidationIT {
     try {
       Class.forName("nu.validator.client.SimpleCommandLineValidator");
       return true;
-    } catch (ClassNotFoundException e) {
+    } catch (ClassNotFoundException _) {
       return false;
     }
   }

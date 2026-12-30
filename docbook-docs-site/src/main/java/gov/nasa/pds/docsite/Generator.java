@@ -220,7 +220,7 @@ public final class Generator {
 
     void lap(String stage) {
       long now = System.nanoTime();
-      if (sb.length() > 0) {
+      if (!sb.isEmpty()) {
         sb.append(", ");
       }
       sb.append(stage).append('=').append((now - last) / 1_000_000).append("ms");

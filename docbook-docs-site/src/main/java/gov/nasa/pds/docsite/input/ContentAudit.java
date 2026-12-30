@@ -119,7 +119,8 @@ public final class ContentAudit {
     for (Ref r : refs) {
       for (String target : r.targets.trim().split("\\s+")) {
         if (!target.isEmpty() && !ids.containsKey(target)) {
-          if (++broken <= MAX_REPORTS) {
+          broken++;
+          if (broken <= MAX_REPORTS) {
             diag.error(
                 "LINK-BROKEN",
                 "<" + r.element + " " + r.attribute + "=\"" + target + "\"> has no matching xml:id",

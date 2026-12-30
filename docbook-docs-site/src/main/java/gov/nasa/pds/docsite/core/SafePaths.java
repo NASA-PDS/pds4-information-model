@@ -57,7 +57,7 @@ public final class SafePaths {
       }
       Path real = existing.toRealPath();
       return rest == null ? real : real.resolve(rest).normalize();
-    } catch (IOException e) {
+    } catch (IOException _) {
       return abs;
     }
   }

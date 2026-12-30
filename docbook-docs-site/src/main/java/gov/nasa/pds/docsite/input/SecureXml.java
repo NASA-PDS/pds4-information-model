@@ -104,7 +104,7 @@ public final class SecureXml {
   private static void trySet(SAXParserFactory f, String feature, boolean value) {
     try {
       f.setFeature(feature, value);
-    } catch (ParserConfigurationException | SAXNotRecognizedException | SAXNotSupportedException e) {
+    } catch (ParserConfigurationException | SAXNotRecognizedException | SAXNotSupportedException _) {
       // Feature unsupported by this parser implementation; the GuardedResolver still applies.
     }
   }
@@ -147,7 +147,7 @@ public final class SecureXml {
       Path p;
       try {
         p = SafePaths.fileUriToPath(URI.create(uri));
-      } catch (IllegalArgumentException e) {
+      } catch (IllegalArgumentException _) {
         p = null;
       }
       if (p == null || !SafePaths.isWithinAny(p, approvedRoots)) {

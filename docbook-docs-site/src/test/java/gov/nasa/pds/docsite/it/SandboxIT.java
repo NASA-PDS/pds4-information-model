@@ -89,7 +89,9 @@ class SandboxIT {
   void cannotReadOutsideApprovedDirectories() throws Exception {
     String secret = tmp.resolve("secret.txt").toUri().toString();
     Path xsl = setup("<xsl:template match=\"d:para\"><xsl:value-of select=\"document('" + secret + "')\"/></xsl:template>");
-    assertThatThrownBy(() -> new Generator(config(xsl)).generate(new Diagnostics()))
+    Generator generator = new Generator(config(xsl));
+    Diagnostics diag = new Diagnostics();
+    assertThatThrownBy(() -> generator.generate(diag))
         .isInstanceOf(SiteException.class)
         .hasMessageContaining("Access denied");
   }
@@ -97,7 +99,9 @@ class SandboxIT {
   @Test
   void cannotUseNetworkUris() throws Exception {
     Path xsl = setup("<xsl:template match=\"d:para\"><xsl:value-of select=\"document('http://example.invalid/x.xml')\"/></xsl:template>");
-    assertThatThrownBy(() -> new Generator(config(xsl)).generate(new Diagnostics()))
+    Generator generator = new Generator(config(xsl));
+    Diagnostics diag = new Diagnostics();
+    assertThatThrownBy(() -> generator.generate(diag))
         .isInstanceOf(SiteException.class);
   }
 
@@ -105,7 +109,9 @@ class SandboxIT {
   void cannotWriteOutsideOutputDirectory() throws Exception {
     Path xsl = setup(
         "<xsl:template match=\"d:para\"><xsl:result-document href=\"../escaped.html\"><p>x</p></xsl:result-document></xsl:template>");
-    assertThatThrownBy(() -> new Generator(config(xsl)).generate(new Diagnostics()))
+    Generator generator = new Generator(config(xsl));
+    Diagnostics diag = new Diagnostics();
+    assertThatThrownBy(() -> generator.generate(diag))
         .isInstanceOf(SiteException.class);
     assertThat(tmp.resolve("escaped.html")).doesNotExist();
   }

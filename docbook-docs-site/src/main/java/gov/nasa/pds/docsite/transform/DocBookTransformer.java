@@ -285,7 +285,7 @@ public final class DocBookTransformer {
         return base.substring(0, bang + 1) + inner;
       }
       return new URI(base).resolve(rel).normalize().toString();
-    } catch (URISyntaxException | IllegalArgumentException e) {
+    } catch (URISyntaxException | IllegalArgumentException _) {
       throw new XPathException("Invalid URI: " + rel);
     }
   }
@@ -318,7 +318,7 @@ public final class DocBookTransformer {
         if (p != null && SafePaths.isWithinAny(p, approvedRoots)) {
           return new StreamSource(uri);
         }
-      } catch (URISyntaxException | IllegalArgumentException e) {
+      } catch (URISyntaxException | IllegalArgumentException _) {
         // fall through to denial
       }
       throw new XPathException("Access denied by sandbox: " + uri);
