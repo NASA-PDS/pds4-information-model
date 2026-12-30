@@ -146,6 +146,16 @@ public final class ContentAudit {
       }
     }
 
+    private static List<XdmNode> childElements(XdmNode n) {
+      List<XdmNode> children = new ArrayList<>();
+      for (XdmNode c : n.children()) {
+        if (c.getNodeKind() == XdmNodeKind.ELEMENT) {
+          children.add(c);
+        }
+      }
+      return children;
+    }
+
     private void checkName(XdmNode n) {
       QName name = n.getNodeName();
       String ns = name.getNamespace();
@@ -222,16 +232,6 @@ public final class ContentAudit {
             "LINK-BROKEN", (broken - MAX_REPORTS) + " further broken link(s) not listed", null);
       }
     }
-  }
-
-  private static List<XdmNode> childElements(XdmNode n) {
-    List<XdmNode> children = new ArrayList<>();
-    for (XdmNode c : n.children()) {
-      if (c.getNodeKind() == XdmNodeKind.ELEMENT) {
-        children.add(c);
-      }
-    }
-    return children;
   }
 
   private static XdmNode firstElement(XdmNode doc) {
